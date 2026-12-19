@@ -18,7 +18,7 @@
 
     // Optional Google Apps Script Web App URL (see SETUP_GUIDE.md)
     // Automatically logs every RSVP + guest counts per function into Google Sheets
-    GOOGLE_SHEET_WEBHOOK_URL: ''
+    GOOGLE_SHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbw9y0wKFoIT8Yn3N4EgfntylWUUxCjQX5M4R-_giYfrBDIH2MvrjohDIwDW7A-x-m-D/exec'
   };
 
   const VENUE_COPY_TEXT =
