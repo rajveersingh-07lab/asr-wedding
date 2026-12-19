@@ -18,7 +18,7 @@
     // Background Music — pre-configured for the exact 0:39 -> 1:19 loop window!
     // Once you place your licensed audio file at ./audio/wedding-song.mp3,
     // set AUDIO_URL to './audio/wedding-song.mp3' (zero manual trimming needed).
-    AUDIO_URL: '',
+    AUDIO_URL: './audio/wedding-song.mp3',
     AUDIO_START_SEC: 39,   // 0:39
     AUDIO_END_SEC: 79,     // 1:19
     AUDIO_VOLUME: 0.55,    // Gentle background level (0.0 to 1.0)
