@@ -13,7 +13,16 @@
   // ==========================================================================
   const CONFIG = {
     // Deployed Google Apps Script Web App URL (logs every RSVP + live headcounts)
-    GOOGLE_SHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbw9y0wKFoIT8Yn3N4EgfntylWUUxCjQX5M4R-_giYfrBDIH2MvrjohDIwDW7A-x-m-D/exec'
+    GOOGLE_SHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbw9y0wKFoIT8Yn3N4EgfntylWUUxCjQX5M4R-_giYfrBDIH2MvrjohDIwDW7A-x-m-D/exec',
+
+    // Background Music — pre-configured for the exact 0:39 -> 1:19 loop window!
+    // Once you place your licensed audio file at ./audio/wedding-song.mp3,
+    // set AUDIO_URL to './audio/wedding-song.mp3' (zero manual trimming needed).
+    AUDIO_URL: '',
+    AUDIO_START_SEC: 39,   // 0:39
+    AUDIO_END_SEC: 79,     // 1:19
+    AUDIO_VOLUME: 0.55,    // Gentle background level (0.0 to 1.0)
+    AUDIO_FADE_SEC: 1.1    // Smooth fade-in/out at loop boundaries
   };
 
   const VENUE_COPY_TEXT =
@@ -99,19 +108,112 @@
   ];
 
   // ==========================================================================
-  // 1. SILENT AUDIO PLACEHOLDER TOAST
+  // 1. SEAMLESS LOOPING AUDIO PLAYER (0:39 -> 1:19 Window + Smooth Fade)
   // ==========================================================================
+  const inviteAudio = document.getElementById('inviteAudio');
   const audioBtn = document.getElementById('audioPlaceholderBtn');
+  const audioMutedIcon = document.getElementById('audioMutedIcon');
+  const audioEqBars = document.getElementById('audioEqBars');
+  const audioBtnLabel = document.getElementById('audioBtnLabel');
   const audioToast = document.getElementById('audioToast');
   let toastTimer = null;
+  let audioEnabled = Boolean(CONFIG.AUDIO_URL);
+  let audioStartedOnce = false;
 
-  if (audioBtn && audioToast) {
+  function showAudioToast(msg) {
+    if (!audioToast) return;
+    if (msg) audioToast.textContent = msg;
+    audioToast.classList.add('is-shown');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      audioToast.classList.remove('is-shown');
+    }, 3400);
+  }
+
+  function updateAudioUi(isPlaying) {
+    if (!audioBtn) return;
+    audioBtn.classList.toggle('is-playing', isPlaying);
+    audioBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+    audioBtn.setAttribute('aria-label', isPlaying ? 'Pause wedding music' : 'Play wedding music');
+    if (audioEnabled) {
+      if (audioMutedIcon) audioMutedIcon.classList.add('hidden');
+      if (audioEqBars) audioEqBars.classList.remove('hidden');
+      if (audioBtnLabel) audioBtnLabel.textContent = isPlaying ? 'Playing' : 'Play';
+    }
+  }
+
+  function getLoopBounds() {
+    const start = Math.max(0, Number(CONFIG.AUDIO_START_SEC) || 0);
+    const hasCustomEnd = Number(CONFIG.AUDIO_END_SEC) > start;
+    const duration = inviteAudio && isFinite(inviteAudio.duration) ? inviteAudio.duration : 0;
+    const end = hasCustomEnd ? (duration > 0 ? Math.min(Number(CONFIG.AUDIO_END_SEC), duration) : Number(CONFIG.AUDIO_END_SEC)) : duration;
+    return { start: start, end: end };
+  }
+
+  function startWeddingMusic() {
+    if (!audioEnabled || !inviteAudio) return;
+    const bounds = getLoopBounds();
+    if (!audioStartedOnce || inviteAudio.currentTime < bounds.start || (bounds.end > 0 && inviteAudio.currentTime >= bounds.end)) {
+      try { inviteAudio.currentTime = bounds.start; } catch (e) {}
+      audioStartedOnce = true;
+    }
+    inviteAudio.volume = 0.05;
+    const p = inviteAudio.play();
+    if (p && p.catch) {
+      p.catch(function () { updateAudioUi(false); });
+    }
+  }
+
+  if (audioEnabled && inviteAudio) {
+    inviteAudio.src = CONFIG.AUDIO_URL;
+    inviteAudio.addEventListener('loadedmetadata', function () {
+      const bounds = getLoopBounds();
+      if (bounds.start > 0 && inviteAudio.currentTime < bounds.start) {
+        try { inviteAudio.currentTime = bounds.start; } catch (e) {}
+      }
+      updateAudioUi(!inviteAudio.paused);
+    });
+    inviteAudio.addEventListener('timeupdate', function () {
+      const bounds = getLoopBounds();
+      const targetVol = Math.min(1, Math.max(0.05, Number(CONFIG.AUDIO_VOLUME) || 0.55));
+      const fade = Math.max(0.2, Number(CONFIG.AUDIO_FADE_SEC) || 1);
+      const t = inviteAudio.currentTime;
+
+      if (bounds.end > bounds.start && t >= bounds.end - 0.12) {
+        try { inviteAudio.currentTime = bounds.start; } catch (e) {}
+        return;
+      }
+
+      // Smooth fade-in after start & fade-out before loop seam
+      if (t - bounds.start < fade) {
+        const ratio = Math.max(0.05, (t - bounds.start) / fade);
+        inviteAudio.volume = targetVol * ratio;
+      } else if (bounds.end > bounds.start && bounds.end - t < fade) {
+        const ratio = Math.max(0.05, (bounds.end - t) / fade);
+        inviteAudio.volume = targetVol * ratio;
+      } else {
+        inviteAudio.volume = targetVol;
+      }
+    });
+    inviteAudio.addEventListener('ended', function () {
+      startWeddingMusic();
+    });
+    inviteAudio.addEventListener('play', function () { updateAudioUi(true); });
+    inviteAudio.addEventListener('pause', function () { updateAudioUi(false); });
+    updateAudioUi(false);
+  }
+
+  if (audioBtn) {
     audioBtn.addEventListener('click', function () {
-      audioToast.classList.add('is-shown');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () {
-        audioToast.classList.remove('is-shown');
-      }, 3200);
+      if (!audioEnabled || !inviteAudio) {
+        showAudioToast('Music player is ready (0:39–1:19 loop). Add wedding-song.mp3 inside /audio/ to activate.');
+        return;
+      }
+      if (inviteAudio.paused) {
+        startWeddingMusic();
+      } else {
+        inviteAudio.pause();
+      }
     });
   }
 
@@ -224,6 +326,7 @@
       closeCoverNow();
       return;
     }
+    startWeddingMusic();
     isOpening = true;
     coverOverlay.classList.add('is-opening');
     if (openInviteLabel) openInviteLabel.textContent = 'Opening…';
