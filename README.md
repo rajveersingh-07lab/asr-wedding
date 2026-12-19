@@ -7,7 +7,7 @@
 ## What's Inside
 - `index.html` — Bilingual Hindi/English royal wedding invitation layout with inline Rajputana SVG motifs (*jharokha* arch, *gotapatti* corners, lotus watermark) and embedded Google Map.
 - `styles.css` — Antique Velvet Maroon (`#3A0A16` / `#5E1224`) × Burnished Gold (`#B08A42` / `#E6CB91`) × Silk Ivory (`#FAF5EC`) theme with gold-foil shimmer and *jaali* lattice textures.
-- `app.js` — Gold-dust opening cover canvas, scratch-to-reveal date card, live IST countdown, filterable ceremony schedule, direct mobile **WhatsApp RSVP**, and automatic **Google Sheets** backup webhook.
+- `app.js` — Gold-dust opening cover canvas, scratch-to-reveal date card, live IST countdown, filterable ceremony schedule, and direct **Google Sheets RSVP** with an animated `Send → Sending… → ✓ Sent` button.
 - `google-apps-script.js` — Complete error-free Google Apps Script that automatically creates formatted **`RSVPs`** and **`Summary`** (live headcounts per function) tabs in Google Sheets.
 - `SETUP_GUIDE.md` — Simple instructions for connecting the WhatsApp number, Google Sheet URL, and Netlify auto-deploy.
 

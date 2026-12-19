@@ -12,12 +12,7 @@
   // EASY CONFIGURATION (Update these two values when ready!)
   // ==========================================================================
   const CONFIG = {
-    // Digits only with country code (no +, no spaces), e.g. '9198XXXXXXXX'
-    // While empty, WhatsApp still opens directly so you can pick a contact to test!
-    WHATSAPP_NUMBER: '',
-
-    // Optional Google Apps Script Web App URL (see SETUP_GUIDE.md)
-    // Automatically logs every RSVP + guest counts per function into Google Sheets
+    // Deployed Google Apps Script Web App URL (logs every RSVP + live headcounts)
     GOOGLE_SHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbw9y0wKFoIT8Yn3N4EgfntylWUUxCjQX5M4R-_giYfrBDIH2MvrjohDIwDW7A-x-m-D/exec'
   };
 
@@ -604,7 +599,7 @@
   }
 
   // ==========================================================================
-  // 9. DIRECT WHATSAPP RSVP + AUTOMATIC GOOGLE SHEET BACKUP
+  // 9. GOOGLE SHEET RSVP WITH ANIMATED SEND -> SENT BUTTON
   // ==========================================================================
   let guestCount = 1;
   const guestCountDisplay = document.getElementById('guestCountDisplay');
@@ -613,45 +608,35 @@
   const selectAllEventsBtn = document.getElementById('selectAllEventsBtn');
   const rsvpForm = document.getElementById('rsvpForm');
   const rsvpError = document.getElementById('rsvpError');
-  const rsvpSuccess = document.getElementById('rsvpSuccess');
-  const rsvpStatusText = document.getElementById('rsvpStatusText');
-  const rsvpSheetStatus = document.getElementById('rsvpSheetStatus');
-  const whatsappDirectLink = document.getElementById('whatsappDirectLink');
-  const rsvpPreviewText = document.getElementById('rsvpPreviewText');
-  const copyRsvpBtn = document.getElementById('copyRsvpBtn');
-  const rsvpCopiedMsg = document.getElementById('rsvpCopiedMsg');
-  let lastMessage = '';
+  const rsvpSubmitBtn = document.getElementById('rsvpSubmitBtn');
+  const rsvpSentNote = document.getElementById('rsvpSentNote');
+  const rsvpResetBtn = document.getElementById('rsvpResetBtn');
 
-  function isMobileDevice() {
-    return /Android|iPhone|iPad|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
+  function setRsvpButtonState(state) {
+    if (!rsvpSubmitBtn) return;
+    rsvpSubmitBtn.classList.remove('is-sending', 'is-sent');
+    if (state === 'sending') {
+      rsvpSubmitBtn.classList.add('is-sending');
+      rsvpSubmitBtn.setAttribute('aria-busy', 'true');
+      rsvpSubmitBtn.disabled = true;
+    } else if (state === 'sent') {
+      rsvpSubmitBtn.classList.add('is-sent');
+      rsvpSubmitBtn.removeAttribute('aria-busy');
+      rsvpSubmitBtn.disabled = true;
+    } else {
+      rsvpSubmitBtn.removeAttribute('aria-busy');
+      rsvpSubmitBtn.disabled = false;
+    }
   }
 
-  function saveRsvpToGoogleSheet(payload) {
-    if (!CONFIG.GOOGLE_SHEET_WEBHOOK_URL) {
-      if (rsvpSheetStatus) rsvpSheetStatus.classList.add('hidden');
-      return;
-    }
-    if (rsvpSheetStatus) {
-      rsvpSheetStatus.textContent = 'Saving to family guest sheet…';
-      rsvpSheetStatus.classList.remove('hidden');
-    }
-    fetch(CONFIG.GOOGLE_SHEET_WEBHOOK_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      keepalive: true,
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    })
-      .then(function () {
-        if (rsvpSheetStatus) {
-          rsvpSheetStatus.textContent = '✓ Saved to family guest sheet';
-        }
-      })
-      .catch(function () {
-        if (rsvpSheetStatus) {
-          rsvpSheetStatus.textContent = 'Could not save to sheet — please complete via WhatsApp.';
-        }
-      });
+  function resetRsvpForm() {
+    if (rsvpForm) rsvpForm.reset();
+    guestCount = 1;
+    if (guestCountDisplay) guestCountDisplay.textContent = '1';
+    if (selectAllEventsBtn) selectAllEventsBtn.textContent = 'Select All';
+    if (rsvpError) rsvpError.classList.add('hidden');
+    if (rsvpSentNote) rsvpSentNote.classList.add('hidden');
+    setRsvpButtonState('idle');
   }
 
   if (decGuestsBtn && guestCountDisplay) {
@@ -678,11 +663,14 @@
       selectAllEventsBtn.textContent = allChecked ? 'Select All' : 'Clear All';
     });
   }
+  if (rsvpResetBtn) {
+    rsvpResetBtn.addEventListener('click', resetRsvpForm);
+  }
 
   if (rsvpForm) {
     rsvpForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      rsvpError.classList.add('hidden');
+      if (rsvpError) rsvpError.classList.add('hidden');
 
       const name = document.getElementById('guestName').value.trim();
       const phoneInput = document.getElementById('guestPhone');
@@ -693,7 +681,7 @@
       const note = document.getElementById('guestNote').value.trim();
 
       if (!name) {
-        rsvpError.textContent = 'Please enter your name before sending your RSVP.';
+        rsvpError.textContent = 'Please enter your name before sending.';
         rsvpError.classList.remove('hidden');
         return;
       }
@@ -703,21 +691,6 @@
         return;
       }
 
-      const lines = [
-        'शुभ विवाह RSVP — Abhimanyu Singh Rathore',
-        'Date: 21 February 2027 | Royal Mayura Palace, Ajmer',
-        '----------------------------------------',
-        'Guest Name: ' + name
-      ];
-      if (phone) lines.push('Phone: ' + phone);
-      lines.push('Total Guests: ' + guestCount);
-      lines.push('Functions Attending:');
-      selectedLabels.forEach(function (label) { lines.push('• ' + label); });
-      if (note) lines.push('Note: ' + note);
-
-      lastMessage = lines.join('\n');
-
-      // 1. Build structured payload for Google Sheets backup
       const payload = {
         timestamp: new Date().toISOString(),
         guestName: name,
@@ -730,39 +703,36 @@
         vivah: selectedIds.indexOf('vivah') !== -1 ? guestCount : 0,
         note: note
       };
-      saveRsvpToGoogleSheet(payload);
 
-      // 2. Build direct WhatsApp URL
-      const cleanNumber = (CONFIG.WHATSAPP_NUMBER || '').replace(/\D/g, '');
-      const waBase = cleanNumber ? 'https://wa.me/' + cleanNumber : 'https://wa.me/';
-      const waUrl = waBase + '?text=' + encodeURIComponent(lastMessage);
+      setRsvpButtonState('sending');
+      const minSpinMs = 550;
+      const startedAt = Date.now();
 
-      // Update fallback UI immediately
-      rsvpPreviewText.textContent = lastMessage;
-      if (whatsappDirectLink) whatsappDirectLink.setAttribute('href', waUrl);
-      if (rsvpStatusText) {
-        rsvpStatusText.textContent = cleanNumber
-          ? 'If WhatsApp did not open automatically, tap "Open WhatsApp Now" below.'
-          : 'Test mode: WhatsApp opens directly so you can pick a contact. Add your family number in app.js (CONFIG.WHATSAPP_NUMBER) to auto-address it.';
-      }
-      rsvpSuccess.classList.remove('hidden');
-
-      // 3. Directly launch WhatsApp!
-      if (isMobileDevice()) {
-        window.location.href = waUrl;
-      } else {
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
-      }
-    });
-  }
-
-  if (copyRsvpBtn && rsvpCopiedMsg) {
-    copyRsvpBtn.addEventListener('click', function () {
-      if (!lastMessage) return;
-      copyText(lastMessage, function () {
-        rsvpCopiedMsg.classList.remove('hidden');
-        setTimeout(function () { rsvpCopiedMsg.classList.add('hidden'); }, 2500);
-      });
+      fetch(CONFIG.GOOGLE_SHEET_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+        .then(function () {
+          const wait = Math.max(0, minSpinMs - (Date.now() - startedAt));
+          setTimeout(function () {
+            setRsvpButtonState('sent');
+            if (rsvpSentNote) rsvpSentNote.classList.remove('hidden');
+            if (rsvpSubmitBtn) {
+              const rect = rsvpSubmitBtn.getBoundingClientRect();
+              spawnMicroSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
+            }
+          }, wait);
+        })
+        .catch(function () {
+          setRsvpButtonState('idle');
+          if (rsvpError) {
+            rsvpError.textContent = 'Could not send right now. Please check your internet connection and try again.';
+            rsvpError.classList.remove('hidden');
+          }
+        });
     });
   }
 
