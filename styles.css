@@ -1,0 +1,759 @@
+/* ============================================================================
+   Abhimanyu Singh Rathore — Royal Rajputana Wedding Theme Demo
+   Palette: Deep Velvet Maroon × Antique Burnished Gold × Warm Silk Ivory
+   High-contrast, restrained heirloom aesthetic with refined gold sheen motion.
+   ============================================================================ */
+
+:root {
+  /* Core Surfaces */
+  --ivory-silk: #FAF5EC;
+  --sandal-white: #FFFDF9;
+  --parchment-warm: #F1E6D2;
+  --parchment-soft: #F7EFE0;
+
+  /* Royal Antique Maroons */
+  --maroon-velvet: #3A0A16;
+  --maroon-deep: #4A0E1C;
+  --maroon-royal: #5E1224;
+  --maroon-wine: #781D31;
+  --maroon-soft: #8E3347;
+
+  /* Burnished Antique Golds (restrained, never neon yellow) */
+  --gold-aged: #7E5B20;       /* WCAG AA readable gold text on light ivory */
+  --gold-brass: #B08A42;      /* Borders, SVGs, filigree hairlines */
+  --gold-antique: #C49E54;    /* Highlights & accents */
+  --gold-champagne: #E6CB91;  /* Readable gold text on velvet maroon */
+  --gold-sheen: #F6E8C6;      /* Metallic highlight sweep */
+
+  /* Typography Ink (High Contrast) */
+  --ink-primary: #2B1418;
+  --ink-secondary: #58343B;
+  --ink-muted: #6F4A51;
+
+  /* Fonts */
+  --font-hindi-display: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', Georgia, serif;
+  --font-hindi: 'Noto Serif Devanagari', 'Tiro Devanagari Hindi', Georgia, serif;
+  --font-royal: 'Cinzel', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Radii & Shadows */
+  --shadow-card: 0 22px 54px rgba(58, 10, 22, 0.08), 0 4px 16px rgba(176, 138, 66, 0.09);
+  --shadow-subcard: 0 12px 30px rgba(58, 10, 22, 0.06);
+  --shadow-seal: 0 14px 36px rgba(24, 3, 9, 0.52);
+
+  /* Easing */
+  --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--ivory-silk);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(176, 138, 66, 0.055) 0%, transparent 42%),
+    radial-gradient(circle at 88% 72%, rgba(94, 18, 36, 0.04) 0%, transparent 45%);
+}
+
+::selection {
+  background-color: var(--maroon-royal);
+  color: var(--gold-sheen);
+}
+
+/* Subtle noise-free paper weave on light sections */
+.silk-ivory-bg {
+  background-color: var(--ivory-silk);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(176, 138, 66, 0.018) 0px,
+      rgba(176, 138, 66, 0.018) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+}
+
+.parchment-band {
+  background: linear-gradient(180deg, #F6EFE2 0%, #FAF5EC 50%, #F3E9D7 100%);
+  border-top: 1px solid rgba(176, 138, 66, 0.28);
+  border-bottom: 1px solid rgba(176, 138, 66, 0.28);
+}
+
+/* Velvet Maroon + Subtle Jaali Trellis Lattice */
+.velvet-maroon-band {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(120, 29, 49, 0.65) 0%, transparent 65%),
+    linear-gradient(160deg, #3D0B17 0%, #561121 48%, #380915 100%);
+  color: var(--ivory-silk);
+}
+
+.jaali-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.065;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E6CB91' stroke-width='0.85'%3E%3Cpath d='M36 4 L68 36 L36 68 L4 36 Z'/%3E%3Cpath d='M36 16 L56 36 L36 56 L16 36 Z'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3Ccircle cx='36' cy='4' r='1.5' fill='%23E6CB91'/%3E%3Ccircle cx='36' cy='68' r='1.5' fill='%23E6CB91'/%3E%3Ccircle cx='4' cy='36' r='1.5' fill='%23E6CB91'/%3E%3Ccircle cx='68' cy='36' r='1.5' fill='%23E6CB91'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+/* Typography Helpers */
+.font-hindi-display { font-family: var(--font-hindi-display); }
+.font-hindi { font-family: var(--font-hindi); }
+.font-royal { font-family: var(--font-royal); }
+.font-editorial { font-family: var(--font-editorial); }
+.font-ui { font-family: var(--font-sans); }
+
+/* Antique Gold Shimmer Text (dark backgrounds) */
+.text-gold-foil {
+  background: linear-gradient(110deg, #D9B875 0%, #F8EACA 42%, #C9A255 58%, #EED8A4 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldTextDrift 6.5s ease-in-out infinite;
+}
+
+@keyframes goldTextDrift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Subtle diagonal metallic sheen sweep (for royal buttons, seal, revealed date plate) */
+.gold-sheen-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.gold-sheen-wrap::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -65%;
+  width: 48%;
+  height: 180%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(246, 232, 198, 0.28) 50%,
+    transparent 100%
+  );
+  transform: rotate(22deg);
+  animation: goldSheenSweep 5.2s var(--ease-royal) infinite;
+  pointer-events: none;
+}
+
+@keyframes goldSheenSweep {
+  0% { left: -65%; opacity: 0; }
+  12% { opacity: 1; }
+  45% { left: 135%; opacity: 0; }
+  100% { left: 135%; opacity: 0; }
+}
+
+/* Gotapatti / Zardozi Double-Line Ornamental Card Surface */
+.gotapatti-card {
+  position: relative;
+  background: linear-gradient(175deg, #FFFDF9 0%, #FAF4E8 100%);
+  border: 1.5px solid rgba(176, 138, 66, 0.58);
+  box-shadow: var(--shadow-card);
+}
+
+.gotapatti-card::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  top: 14px;
+  border: 1px solid rgba(176, 138, 66, 0.34);
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+.gotapatti-subcard {
+  position: relative;
+  background: linear-gradient(165deg, #FFFDF9 0%, #F7F0E2 100%);
+  border: 1px solid rgba(176, 138, 66, 0.45);
+  box-shadow: var(--shadow-subcard);
+  transition: transform 0.45s var(--ease-royal), box-shadow 0.45s var(--ease-royal), border-color 0.35s ease;
+}
+
+.gotapatti-subcard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(58, 10, 22, 0.1);
+  border-color: rgba(176, 138, 66, 0.72);
+}
+
+/* Corner Filigree Knots */
+.corner-ornament {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  color: var(--gold-brass);
+  pointer-events: none;
+  z-index: 2;
+}
+.corner-tl { top: 20px; left: 16px; }
+.corner-tr { top: 20px; right: 16px; transform: scaleX(-1); }
+.corner-bl { bottom: 16px; left: 16px; transform: scaleY(-1); }
+.corner-br { bottom: 16px; right: 16px; transform: scale(-1, -1); }
+
+/* Fine Antique Gold Top Trim (subtle woven zari ribbon) */
+.zari-ribbon {
+  height: 5px;
+  width: 100%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #8E6727 0px,
+      #8E6727 10px,
+      #C9A45C 10px,
+      #C9A45C 14px,
+      #5E1224 14px,
+      #5E1224 24px,
+      #E2C686 24px,
+      #E2C686 28px
+    );
+}
+
+/* Delicate Brass Scallop Divider on Dark Bands */
+.brass-scallop-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 14px;
+  background-image: radial-gradient(circle at 12px 0, rgba(226, 198, 134, 0.7) 10px, transparent 11px);
+  background-size: 24px 14px;
+  background-repeat: repeat-x;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* Bandhani-inspired geometric hairline divider */
+.bandhani-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto;
+  color: var(--gold-brass);
+}
+
+.bandhani-divider::before,
+.bandhani-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(176, 138, 66, 0.72), transparent);
+}
+
+/* Subtle Mayura / Lotus Medallion Watermark */
+.watermark-crest {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: min(440px, 85%);
+  height: auto;
+  color: var(--maroon-royal);
+  opacity: 0.042;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================================================
+   COVER OVERLAY & ROYAL WAX SEAL (Fixed circular pulse — NO rectangle glow!)
+   ============================================================================ */
+.cover-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(112, 24, 44, 0.55) 0%, transparent 65%),
+    linear-gradient(160deg, #2D0711 0%, #440C1A 52%, #290610 100%);
+  transition: opacity 0.65s var(--ease-royal), transform 0.65s var(--ease-royal), visibility 0.65s var(--ease-royal);
+}
+
+.cover-overlay.is-hidden {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#goldDustCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cover-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 520px;
+  border-radius: 28px;
+  border: 1.5px solid rgba(230, 203, 145, 0.52);
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(196, 158, 84, 0.14) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(78, 16, 31, 0.94) 0%, rgba(56, 10, 21, 0.97) 100%);
+  box-shadow: 0 32px 80px rgba(18, 2, 7, 0.72), inset 0 0 0 1px rgba(230, 203, 145, 0.14);
+  overflow: hidden;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.cover-card::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  top: 14px;
+  border: 1px solid rgba(230, 203, 145, 0.25);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+/* Circular Royal Wax & Brass Seal */
+.royal-seal-circle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 9999px;
+  border: 2px solid var(--gold-champagne);
+  background:
+    radial-gradient(circle at 32% 28%, #8F223A 0%, #5E1224 55%, #3C0915 100%);
+  box-shadow: var(--shadow-seal), inset 0 0 14px rgba(230, 203, 145, 0.22);
+  animation: sealPulse 2.6s ease-in-out infinite;
+  transition: transform 0.35s var(--ease-royal);
+}
+
+.open-invite-btn:hover .royal-seal-circle {
+  transform: scale(1.06);
+}
+
+.open-invite-btn:active .royal-seal-circle {
+  transform: scale(0.95);
+}
+
+@keyframes sealPulse {
+  0%, 100% {
+    box-shadow:
+      0 14px 36px rgba(24, 3, 9, 0.52),
+      0 0 0 0 rgba(230, 203, 145, 0.42),
+      inset 0 0 14px rgba(230, 203, 145, 0.22);
+  }
+  55% {
+    box-shadow:
+      0 14px 36px rgba(24, 3, 9, 0.52),
+      0 0 0 14px rgba(230, 203, 145, 0),
+      inset 0 0 18px rgba(246, 232, 198, 0.3);
+  }
+}
+
+/* Cover opening burst transition */
+.cover-overlay.is-opening .cover-card {
+  transform: scale(1.03);
+  transition: transform 0.8s var(--ease-royal);
+}
+
+.cover-overlay.is-opening .royal-seal-circle {
+  animation: none;
+  transform: scale(1.12);
+  box-shadow: 0 0 42px rgba(246, 232, 198, 0.58), 0 0 0 2px rgba(246, 232, 198, 0.8);
+}
+
+/* ============================================================================
+   SCRATCH-TO-REVEAL PLATE
+   ============================================================================ */
+.scratch-card-frame {
+  position: relative;
+  height: 184px;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1.5px solid var(--gold-brass);
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(196, 158, 84, 0.18) 0%, transparent 65%),
+    linear-gradient(145deg, #470D1B 0%, #641528 55%, #3C0915 100%);
+  box-shadow: 0 14px 34px rgba(58, 10, 22, 0.18), inset 0 0 0 1px rgba(230, 203, 145, 0.2);
+  user-select: none;
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  transition: opacity 0.6s var(--ease-royal);
+}
+
+.scratch-canvas:active {
+  cursor: grabbing;
+}
+
+.sparkle-dot {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #FFF8E6 0%, #E6CB91 55%, transparent 100%);
+  pointer-events: none;
+  z-index: 80;
+  animation: sparkleBurst 0.75s var(--ease-royal) forwards;
+}
+
+@keyframes sparkleBurst {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.2); }
+}
+
+/* ============================================================================
+   BLANK ORNAMENTAL PHOTO & CREST SLOTS (Zero placeholder stock images)
+   ============================================================================ */
+.blank-portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(176, 138, 66, 0.1) 0%, transparent 68%),
+    linear-gradient(180deg, #F8F1E3 0%, #EFE4CF 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.blank-portrait-inner {
+  width: 100%;
+  height: 100%;
+  border: 1px dashed rgba(176, 138, 66, 0.68);
+  border-radius: 140px 140px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(255, 253, 249, 0.42);
+}
+
+.blank-event-media {
+  position: relative;
+  height: 164px;
+  width: 100%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(176, 138, 66, 0.12) 0%, transparent 68%),
+    linear-gradient(145deg, #F7EFE0 0%, #EFE3CC 100%);
+  border-bottom: 1px solid rgba(176, 138, 66, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ============================================================================
+   BUTTONS & CONTROLS
+   ============================================================================ */
+.btn-maroon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #6B1629 0%, #4A0E1C 100%);
+  color: var(--gold-sheen);
+  border: 1px solid rgba(230, 203, 145, 0.45);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(74, 14, 28, 0.24);
+  transition: transform 0.25s var(--ease-royal), box-shadow 0.25s var(--ease-royal), filter 0.25s ease;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-maroon:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 12px 26px rgba(74, 14, 28, 0.3);
+}
+
+.btn-gold-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 253, 249, 0.9);
+  color: var(--maroon-royal);
+  border: 1.5px solid var(--gold-brass);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-royal);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-gold-outline:hover {
+  background-color: var(--maroon-royal);
+  color: var(--gold-sheen);
+  transform: translateY(-1px);
+}
+
+.btn-champagne {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(120deg, #C7A156 0%, #ECD39A 50%, #C09648 100%);
+  color: #310812;
+  border: 1px solid rgba(255, 244, 214, 0.7);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(24, 3, 9, 0.38);
+  transition: transform 0.25s var(--ease-royal), filter 0.25s ease;
+  cursor: pointer;
+}
+
+.btn-champagne:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* Scroll-Reveal Rhythm */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s var(--ease-royal), transform 0.75s var(--ease-royal);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating Audio Placeholder (bottom-LEFT so it never collides with Netlify badge!) */
+.audio-fab {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  min-width: 42px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  background: rgba(58, 10, 22, 0.92);
+  color: var(--gold-champagne);
+  border: 1px solid rgba(230, 203, 145, 0.55);
+  box-shadow: 0 10px 26px rgba(32, 4, 11, 0.32);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-royal), background-color 0.25s ease;
+}
+
+@media (max-width: 639px) {
+  .audio-fab {
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    left: 14px;
+  }
+  .audio-fab span {
+    display: none;
+  }
+}
+
+.audio-fab:hover {
+  transform: translateY(-2px);
+  background: rgba(74, 14, 28, 0.96);
+}
+
+.audio-toast {
+  position: fixed;
+  bottom: 68px;
+  left: 18px;
+  z-index: 50;
+  max-width: 240px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  background: var(--maroon-velvet);
+  color: var(--gold-sheen);
+  border: 1px solid rgba(230, 203, 145, 0.45);
+  font-size: 12px;
+  box-shadow: 0 12px 26px rgba(32, 4, 11, 0.35);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-royal);
+}
+
+.audio-toast.is-shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Header & Navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 245, 236, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(176, 138, 66, 0.35);
+}
+
+.nav-link {
+  position: relative;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 4px 0;
+  transition: color 0.25s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background: var(--gold-brass);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s var(--ease-royal);
+}
+
+.nav-link:hover {
+  color: var(--maroon-royal);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Sticky nav helper spacing */
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+/* Map iframe frame */
+.map-frame-wrap {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(176, 138, 66, 0.55);
+  background: var(--parchment-warm);
+  box-shadow: inset 0 0 0 1px rgba(94, 18, 36, 0.06);
+}
+
+.map-frame-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 310px;
+  border: 0;
+  filter: sepia(12%) saturate(88%) contrast(1.02);
+}
+
+/* Form Elements on Deep Velvet Maroon */
+.royal-input {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid rgba(230, 203, 145, 0.35);
+  background: rgba(40, 7, 15, 0.62);
+  padding: 12px 15px;
+  font-family: var(--font-sans);
+  font-size: 16px; /* Prevents iOS Safari auto-zoom on input focus */
+  color: var(--ivory-silk);
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.royal-input::placeholder {
+  color: rgba(246, 232, 198, 0.45);
+}
+
+.royal-input:focus {
+  border-color: var(--gold-champagne);
+  box-shadow: 0 0 0 3px rgba(230, 203, 145, 0.16);
+}
+
+.rsvp-check-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  border-radius: 12px;
+  border: 1px solid rgba(230, 203, 145, 0.28);
+  background: rgba(40, 7, 15, 0.45);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.rsvp-check-card:hover {
+  border-color: rgba(230, 203, 145, 0.62);
+  background: rgba(68, 12, 26, 0.65);
+}
+
+.rsvp-check-card input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #D8B468;
+  flex-shrink: 0;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .text-gold-foil,
+  .gold-sheen-wrap::after,
+  .royal-seal-circle {
+    animation: none !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
