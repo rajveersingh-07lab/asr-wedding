@@ -353,13 +353,99 @@ body {
   transform: translateX(104%);
 }
 
+/* ============================================================================
+   PALETTE A DIAGONAL SPLIT COVER (Groom Lavender × Bride Poshak Red)
+   Toggle via CONFIG.COVER_THEME = 'diagonal-split' | 'classic-velvet'
+   ============================================================================ */
+.cover-overlay[data-cover-theme="diagonal-split"] .curtain-panel {
+  display: none;
+}
+
+.cover-overlay[data-cover-theme="classic-velvet"] .cover-diag-panel,
+.cover-overlay[data-cover-theme="classic-velvet"] .cover-diag-seam {
+  display: none;
+}
+
+.cover-diag-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  will-change: transform;
+  transition: transform 1.25s var(--ease-royal) 0.1s;
+}
+
+.cover-diag-groom {
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  background: linear-gradient(135deg, #A386D1 0%, #8364B5 55%, #5F428F 100%);
+}
+
+.cover-diag-bride {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(135deg, #9E1A2E 0%, #7C1123 55%, #4A0915 100%);
+}
+
+/* Tiled Jharokha, Kalash & Bandhani Ritual Brocade */
+.brocade-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-size: 96px 96px;
+}
+
+.brocade-groom {
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23F3E8FF' stroke-width='0.9'%3E%3Cpath d='M20 76 V42 C20 34 28 30 34 26 C40 22 45 16 48 11 C51 16 56 22 62 26 C68 30 76 34 76 42 V76 Z'/%3E%3Cpath d='M26 76 V45 C26 39 33 35 38 31 C42 28 46 23 48 19 C50 23 54 28 58 31 C63 35 70 39 70 45 V76' opacity='0.65'/%3E%3Ccircle cx='48' cy='58' r='9'/%3E%3Cpath d='M42 49 H54 L52 44 H44 Z'/%3E%3Ccircle cx='48' cy='40' r='3.5'/%3E%3Cpath d='M44 44 C40 40 37 40 35 43 M52 44 C56 40 59 40 61 43'/%3E%3Cpolygon points='8,2 14,8 8,14 2,8'/%3E%3Ccircle cx='8' cy='8' r='1.5' fill='%23F3E8FF'/%3E%3Cpolygon points='88,2 94,8 88,14 82,8'/%3E%3Ccircle cx='88' cy='8' r='1.5' fill='%23F3E8FF'/%3E%3Cpolygon points='8,82 14,88 8,94 2,88'/%3E%3Ccircle cx='8' cy='88' r='1.5' fill='%23F3E8FF'/%3E%3Cpolygon points='88,82 94,88 88,94 82,88'/%3E%3Ccircle cx='88' cy='88' r='1.5' fill='%23F3E8FF'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.brocade-bride {
+  opacity: 0.15;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E6CB91' stroke-width='0.9'%3E%3Cpath d='M20 76 V42 C20 34 28 30 34 26 C40 22 45 16 48 11 C51 16 56 22 62 26 C68 30 76 34 76 42 V76 Z'/%3E%3Cpath d='M26 76 V45 C26 39 33 35 38 31 C42 28 46 23 48 19 C50 23 54 28 58 31 C63 35 70 39 70 45 V76' opacity='0.65'/%3E%3Ccircle cx='48' cy='58' r='9'/%3E%3Cpath d='M42 49 H54 L52 44 H44 Z'/%3E%3Ccircle cx='48' cy='40' r='3.5'/%3E%3Cpath d='M44 44 C40 40 37 40 35 43 M52 44 C56 40 59 40 61 43'/%3E%3Cpolygon points='8,2 14,8 8,14 2,8'/%3E%3Ccircle cx='8' cy='8' r='1.5' fill='%23E6CB91'/%3E%3Cpolygon points='88,2 94,8 88,14 82,8'/%3E%3Ccircle cx='88' cy='8' r='1.5' fill='%23E6CB91'/%3E%3Cpolygon points='8,82 14,88 8,94 2,88'/%3E%3Ccircle cx='8' cy='88' r='1.5' fill='%23E6CB91'/%3E%3Cpolygon points='88,82 94,88 88,94 82,88'/%3E%3Ccircle cx='88' cy='88' r='1.5' fill='%23E6CB91'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.cover-diag-seam {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+.cover-overlay[data-cover-theme="diagonal-split"] .cover-card {
+  background: linear-gradient(155deg, rgba(58, 28, 78, 0.78) 0%, rgba(56, 10, 24, 0.84) 100%);
+  border: 1.5px solid rgba(230, 203, 145, 0.68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 32px 84px rgba(20, 4, 16, 0.62), inset 0 0 0 1px rgba(246, 232, 198, 0.18);
+  transition: opacity 0.65s var(--ease-royal), transform 0.65s var(--ease-royal);
+}
+
+.cover-overlay[data-cover-theme="diagonal-split"].is-opening .cover-diag-groom {
+  transform: translate3d(-105%, -105%, 0);
+}
+
+.cover-overlay[data-cover-theme="diagonal-split"].is-opening .cover-diag-bride {
+  transform: translate3d(105%, 105%, 0);
+}
+
+.cover-overlay[data-cover-theme="diagonal-split"].is-opening .cover-diag-seam {
+  opacity: 0;
+  filter: brightness(1.45);
+}
+
+.cover-overlay[data-cover-theme="diagonal-split"].is-opening #goldDustCanvas {
+  opacity: 1;
+}
+
 #goldDustCanvas {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
   transition: opacity 0.6s ease;
 }
 
@@ -369,7 +455,7 @@ body {
 
 .cover-card {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   width: 100%;
   max-width: 520px;
   border-radius: 28px;
@@ -1059,6 +1145,8 @@ section[id] {
     animation: none !important;
   }
   .curtain-panel,
+  .cover-diag-panel,
+  .cover-diag-seam,
   .cover-card,
   .event-media-img,
   .gotapatti-subcard {

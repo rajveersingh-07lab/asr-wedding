@@ -99,16 +99,38 @@
   </div>
 
   <!-- =========================================================================
-       ROYAL VELVET COVER OVERLAY (Parting Velvet Curtains + Gold Dust & Rose Petals)
+       ROYAL COVER OVERLAY (Palette A Diagonal Split / Classic Velvet Toggle + Glowing Diyas)
        ========================================================================= -->
-  <div id="coverOverlay" class="cover-overlay" role="dialog" aria-modal="true" aria-label="Royal Wedding Invitation Cover">
-    <!-- Parting Velvet Curtain Panels -->
+  <div id="coverOverlay" class="cover-overlay" data-cover-theme="diagonal-split" role="dialog" aria-modal="true" aria-label="Royal Wedding Invitation Cover">
+    <!-- Classic Velvet Curtain Panels (active when data-cover-theme="classic-velvet") -->
     <div class="curtain-panel curtain-left" aria-hidden="true">
       <div class="jaali-overlay"></div>
     </div>
     <div class="curtain-panel curtain-right" aria-hidden="true">
       <div class="jaali-overlay"></div>
     </div>
+
+    <!-- Palette A Diagonal Split Panels (active when data-cover-theme="diagonal-split") -->
+    <div class="cover-diag-panel cover-diag-groom" aria-hidden="true">
+      <div class="brocade-overlay brocade-groom"></div>
+    </div>
+    <div class="cover-diag-panel cover-diag-bride" aria-hidden="true">
+      <div class="brocade-overlay brocade-bride"></div>
+    </div>
+    <svg class="cover-diag-seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="gotapattiSeamGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#F6E8C6" stop-opacity="0.96"/>
+          <stop offset="35%" stop-color="#C9A255" stop-opacity="0.92"/>
+          <stop offset="68%" stop-color="#F8EACA" stop-opacity="0.98"/>
+          <stop offset="100%" stop-color="#B08A42" stop-opacity="0.92"/>
+        </linearGradient>
+      </defs>
+      <line x1="100" y1="0" x2="0" y2="100" stroke="rgba(34, 8, 22, 0.48)" stroke-width="11" vector-effect="non-scaling-stroke"/>
+      <line x1="100" y1="0" x2="0" y2="100" stroke="url(#gotapattiSeamGrad)" stroke-width="6.5" vector-effect="non-scaling-stroke"/>
+      <line x1="100" y1="0" x2="0" y2="100" stroke="#420B19" stroke-width="2.8" vector-effect="non-scaling-stroke"/>
+      <line x1="100" y1="0" x2="0" y2="100" stroke="#F6E8C6" stroke-width="1" stroke-dasharray="4 5" vector-effect="non-scaling-stroke" opacity="0.9"/>
+    </svg>
 
     <canvas id="goldDustCanvas" aria-hidden="true"></canvas>
 

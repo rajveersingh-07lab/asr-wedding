@@ -13,6 +13,9 @@
   // EASY CONFIGURATION (Update these two values when ready!)
   // ==========================================================================
   const CONFIG = {
+    // Non-destructive cover theme toggle: 'diagonal-split' | 'classic-velvet'
+    COVER_THEME: 'diagonal-split',
+
     // Deployed Google Apps Script Web App URL (logs every RSVP + live headcounts)
     GOOGLE_SHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbw9y0wKFoIT8Yn3N4EgfntylWUUxCjQX5M4R-_giYfrBDIH2MvrjohDIwDW7A-x-m-D/exec',
 
@@ -34,7 +37,7 @@
   const WEDDING_TARGET_IST = new Date('2027-02-19T08:15:00+05:30').getTime();
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Authentic 19 Feb + 20 Feb 2027 Wedding Schedule
+  // Authentic 19 Feb + 20 Feb 2027 Wedding Schedule (Royal Hindi Descriptions)
   const EVENTS = [
     {
       id: 'ghritpaan',
@@ -45,7 +48,7 @@
       timeLabel: '8:15 AM',
       tag: '19 फ़रवरी',
       image: './images/event-ghritpaan.jpg',
-      desc: 'Sacred morning Rajputana ritual invoking ancestral blessings and auspicious beginnings.'
+      desc: 'मंगल प्रभात की पावन वेला में शुद्ध घृत एवं कुलदेवता के आशीर्वाद के साथ राजपूती वैवाहिक संस्कारों का शुभ आरंभ।'
     },
     {
       id: 'kalash',
@@ -56,7 +59,7 @@
       timeLabel: '9:15 AM',
       tag: '19 फ़रवरी',
       image: './images/event-kalash-pujan.jpg',
-      desc: 'Traditional veneration of the sacred Kalash for harmony, prosperity, and divine grace.'
+      desc: 'वैदिक मंत्रोच्चार के मध्य आम्रपल्लव व श्रीफल से सुसज्जित मंगल कलश की स्थापना एवं श्री गणेश आराधना।'
     },
     {
       id: 'mayra',
@@ -67,7 +70,7 @@
       timeLabel: '11:00 AM',
       tag: '19 फ़रवरी',
       image: './images/event-mayra-bhaat.jpg',
-      desc: 'A heartwarming maternal family tradition of love, gifts, and joyous ceremonial welcome.'
+      desc: 'ननिहाल पक्ष का स्नेहपूर्ण आगमन — पारंपरिक राजपूती पोशाक, मंगल उपहार एवं असीम आशीष का पावन उत्सव।'
     },
     {
       id: 'haldi',
@@ -78,7 +81,7 @@
       timeLabel: '3:15 PM',
       tag: '19 फ़रवरी',
       image: './images/event-haldi.jpg',
-      desc: 'Auspicious turmeric blessings, floral showers, and cheerful family moments in golden hues.'
+      desc: 'गेंदे के पुष्पों की महक, लोकगीतों की मधुर गूँज एवं स्वजनों के स्नेह संग पावन पीठी व हल्दी की रस्म।'
     },
     {
       id: 'sangeet',
@@ -89,7 +92,7 @@
       timeLabel: '4:30 PM',
       tag: '19 फ़रवरी',
       image: './images/event-mahila-sangeet.jpg',
-      desc: 'Traditional Rajasthani folk melodies, soulful songs, and celebratory family performances.'
+      desc: 'ढोलक की थाप, पारंपरिक बन्ना-बन्नी गीतों की स्वरलहरी एवं राजस्थानी घूमर के संग उल्लासमय संध्या।'
     },
     {
       id: 'preetibhoj',
@@ -100,18 +103,18 @@
       timeLabel: '7:30 PM',
       tag: '19 फ़रवरी',
       image: './images/event-preetibhoj.jpg',
-      desc: 'A royal evening feast celebrating togetherness with traditional Rajputana hospitality.'
+      desc: 'राजसी आतिथ्य, पारंपरिक स्वादिष्ट व्यंजनों एवं आत्मीय स्नेह मिलन का भव्य सायंकालीन भोज।'
     },
     {
       id: 'vivah',
       dayGroup: 'day2',
-      hindiTitle: 'शुभ विवाह एवं बारात',
-      subtitle: 'Shubh Vivah & Baraat',
+      hindiTitle: 'बारात एवं शुभ विवाह',
+      subtitle: 'Baraat & Shubh Vivah',
       dateLabel: 'Saturday, 20 February 2027',
-      timeLabel: 'Timings Soon',
+      timeLabel: 'गोधूलि वेला',
       tag: '20 फ़रवरी • शुभ विवाह',
       image: './images/event-shubh-vivah.jpg',
-      desc: 'The royal groom’s procession, sacred Vedic rituals, and Pheras as Abhimanyu & Ashwini unite.'
+      desc: 'शाही निकासी व बारात प्रस्थान के पश्चात् तोरण, वरमाला एवं अग्नि को साक्षी मानकर पाणिग्रहण के पावन फेरे।'
     }
   ];
 
@@ -226,7 +229,7 @@
   }
 
   // ==========================================================================
-  // 2. COVER OVERLAY & SOFT ANTIQUE GOLD-DUST CANVAS
+  // 2. COVER OVERLAY, DIAGONAL SPLIT THEME & RISING GLOWING BRASS DIYAS CANVAS
   // ==========================================================================
   const coverOverlay = document.getElementById('coverOverlay');
   const goldDustCanvas = document.getElementById('goldDustCanvas');
@@ -235,12 +238,134 @@
   const skipCoverBtn = document.getElementById('skipCoverBtn');
   const replayCoverBtn = document.getElementById('replayCoverBtn');
 
+  if (coverOverlay) {
+    coverOverlay.setAttribute('data-cover-theme', CONFIG.COVER_THEME || 'diagonal-split');
+  }
+
   const ORIGINAL_OPEN_HTML = openInviteLabel ? openInviteLabel.innerHTML : 'Open Invitation';
   let particles = [];
   let petals = [];
+  let diyas = [];
   let dustRafId = null;
   let openingTimer = null;
   let isOpening = false;
+
+  function createIdleDiya(w, h, index, total) {
+    // Keep idle diyas gracefully framed along the outer edges so center text stays crisp
+    const onLeft = index % 2 === 0;
+    const edgeBand = w < 640 ? Math.max(46, w * 0.16) : Math.max(120, w * 0.24);
+    const x = onLeft
+      ? 18 + Math.random() * edgeBand
+      : w - 18 - Math.random() * edgeBand;
+    const y = (h / total) * index + Math.random() * 60;
+    return {
+      x: x,
+      y: y,
+      scale: (w < 640 ? 0.65 : 0.8) + Math.random() * 0.35,
+      vy: 0.18 + Math.random() * 0.22,
+      swayAmp: 0.22 + Math.random() * 0.28,
+      swayPhase: Math.random() * Math.PI * 2,
+      swaySpeed: 0.012 + Math.random() * 0.01,
+      flickerPhase: Math.random() * Math.PI * 2,
+      flickerSpeed: 0.08 + Math.random() * 0.06,
+      alpha: 0.72 + Math.random() * 0.24,
+      isBurst: false
+    };
+  }
+
+  function spawnOpeningDiyaBurst() {
+    if (!goldDustCanvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = goldDustCanvas.width / dpr;
+    const h = goldDustCanvas.height / dpr;
+    const burstCount = w < 640 ? 28 : 34;
+
+    for (let i = 0; i < burstCount; i++) {
+      diyas.push({
+        x: 24 + Math.random() * Math.max(w - 48, 80),
+        y: h * (0.48 + Math.random() * 0.65),
+        scale: (w < 640 ? 0.68 : 0.85) + Math.random() * 0.48,
+        vy: 1.9 + Math.random() * 2.5,
+        swayAmp: 0.45 + Math.random() * 0.55,
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: 0.025 + Math.random() * 0.02,
+        flickerPhase: Math.random() * Math.PI * 2,
+        flickerSpeed: 0.12 + Math.random() * 0.08,
+        alpha: 0.86 + Math.random() * 0.14,
+        isBurst: true
+      });
+    }
+  }
+
+  function drawBrassDiya(ctx, d) {
+    const flicker = 0.88 + 0.14 * Math.sin(d.flickerPhase);
+    const s = d.scale;
+
+    ctx.save();
+    ctx.translate(d.x, d.y);
+    ctx.globalAlpha = d.alpha;
+
+    // 1. Warm radial amber halo
+    const haloR = 30 * s * flicker;
+    const halo = ctx.createRadialGradient(0, -8 * s, 1 * s, 0, -8 * s, haloR);
+    halo.addColorStop(0, 'rgba(255, 224, 145, 0.58)');
+    halo.addColorStop(0.35, 'rgba(244, 174, 72, 0.28)');
+    halo.addColorStop(0.7, 'rgba(214, 122, 40, 0.09)');
+    halo.addColorStop(1, 'rgba(214, 122, 40, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(0, -8 * s, haloR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 2. Curved golden-bronze brass diya bowl
+    const bowlGrad = ctx.createLinearGradient(-13 * s, 0, 13 * s, 9 * s);
+    bowlGrad.addColorStop(0, '#E8C57B');
+    bowlGrad.addColorStop(0.45, '#B78436');
+    bowlGrad.addColorStop(1, '#6E4518');
+
+    ctx.beginPath();
+    ctx.moveTo(-13 * s, 1 * s);
+    ctx.quadraticCurveTo(0, 11 * s, 13 * s, 1 * s);
+    ctx.quadraticCurveTo(0, 4.5 * s, -13 * s, 1 * s);
+    ctx.closePath();
+    ctx.fillStyle = bowlGrad;
+    ctx.fill();
+
+    // Subtle brass rim highlight
+    ctx.strokeStyle = 'rgba(248, 232, 186, 0.72)';
+    ctx.lineWidth = Math.max(0.8, 1.1 * s);
+    ctx.beginPath();
+    ctx.moveTo(-12.5 * s, 1 * s);
+    ctx.quadraticCurveTo(0, 4.2 * s, 12.5 * s, 1 * s);
+    ctx.stroke();
+
+    // 3. Flickering teardrop flame (outer saffron-amber + inner cream core)
+    const flameH = 14 * s * flicker;
+    const flameW = 4.6 * s;
+    const flameGrad = ctx.createLinearGradient(0, 1 * s, 0, -flameH);
+    flameGrad.addColorStop(0, 'rgba(255, 138, 36, 0.92)');
+    flameGrad.addColorStop(0.5, 'rgba(255, 206, 86, 0.96)');
+    flameGrad.addColorStop(1, 'rgba(255, 248, 224, 0.98)');
+
+    ctx.beginPath();
+    ctx.moveTo(0, -flameH);
+    ctx.bezierCurveTo(flameW, -flameH * 0.42, flameW * 0.95, 0.5 * s, 0, 1.6 * s);
+    ctx.bezierCurveTo(-flameW * 0.95, 0.5 * s, -flameW, -flameH * 0.42, 0, -flameH);
+    ctx.closePath();
+    ctx.fillStyle = flameGrad;
+    ctx.fill();
+
+    // Bright inner flame core
+    ctx.beginPath();
+    ctx.moveTo(0, -flameH * 0.58);
+    ctx.bezierCurveTo(flameW * 0.42, -flameH * 0.22, flameW * 0.4, 0.2 * s, 0, 0.9 * s);
+    ctx.bezierCurveTo(-flameW * 0.4, 0.2 * s, -flameW * 0.42, -flameH * 0.22, 0, -flameH * 0.58);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255, 253, 242, 0.96)';
+    ctx.fill();
+
+    ctx.restore();
+  }
 
   function initDustParticles() {
     if (!goldDustCanvas) return;
@@ -252,37 +377,43 @@
     goldDustCanvas.style.width = w + 'px';
     goldDustCanvas.style.height = h + 'px';
 
-    const count = w < 640 ? 28 : 48;
+    const count = w < 640 ? 26 : 44;
     particles = Array.from({ length: count }, function () {
       return {
         x: Math.random() * w,
         y: Math.random() * h,
-        r: 0.9 + Math.random() * 2.1,
-        vy: 0.16 + Math.random() * 0.36,
+        r: 0.9 + Math.random() * 2.0,
+        vy: 0.16 + Math.random() * 0.34,
         vx: (Math.random() - 0.5) * 0.18,
-        alpha: 0.18 + Math.random() * 0.52,
+        alpha: 0.18 + Math.random() * 0.5,
         phase: Math.random() * Math.PI * 2,
         twinkleSpeed: 0.008 + Math.random() * 0.015
       };
     });
 
-    // ~10 slow drifting translucent rose petals
-    const petalCount = w < 640 ? 8 : 11;
+    // Soft drifting translucent petals
+    const petalCount = w < 640 ? 6 : 8;
     petals = Array.from({ length: petalCount }, function () {
       return {
         x: Math.random() * w,
         y: Math.random() * h,
-        size: 6 + Math.random() * 5.5,
-        vy: 0.22 + Math.random() * 0.28,
-        vx: (Math.random() - 0.5) * 0.24,
-        swayAmp: 0.22 + Math.random() * 0.35,
+        size: 5.5 + Math.random() * 4.5,
+        vy: 0.2 + Math.random() * 0.24,
+        vx: (Math.random() - 0.5) * 0.22,
+        swayAmp: 0.2 + Math.random() * 0.3,
         swayPhase: Math.random() * Math.PI * 2,
         swaySpeed: 0.008 + Math.random() * 0.01,
         rot: Math.random() * Math.PI * 2,
         rotSpeed: (Math.random() - 0.5) * 0.012,
-        alpha: 0.16 + Math.random() * 0.18,
+        alpha: 0.14 + Math.random() * 0.15,
         tone: Math.random() > 0.5 ? '184, 59, 84' : '212, 106, 126'
       };
+    });
+
+    // 10-12 glowing brass diyas idling gracefully along the outer margins
+    const idleDiyaCount = w < 640 ? 10 : 12;
+    diyas = Array.from({ length: idleDiyaCount }, function (_, idx) {
+      return createIdleDiya(w, h, idx, idleDiyaCount);
     });
   }
 
@@ -302,7 +433,7 @@
 
     const speedBoost = isOpening ? 2.6 : 1;
 
-    // Antique gold dust motes
+    // 1. Delicate antique gold sparks
     particles.forEach(function (p) {
       p.y -= p.vy * speedBoost;
       p.x += p.vx * speedBoost;
@@ -326,7 +457,7 @@
       ctx.fill();
     });
 
-    // Slow drifting translucent rose petals
+    // 2. Soft drifting translucent rose petals
     petals.forEach(function (pt) {
       pt.swayPhase += pt.swaySpeed;
       pt.y += pt.vy * speedBoost;
@@ -356,6 +487,23 @@
       ctx.fillStyle = pGrad;
       ctx.fill();
       ctx.restore();
+    });
+
+    // 3. Warm glowing brass diyas (idle edge hover + celebratory rising wave on open)
+    diyas.forEach(function (d) {
+      d.swayPhase += d.swaySpeed;
+      d.flickerPhase += d.flickerSpeed;
+      const diyaBoost = d.isBurst ? 1 : (isOpening ? 4.2 : 1);
+      d.y -= d.vy * diyaBoost;
+      d.x += Math.sin(d.swayPhase) * d.swayAmp;
+
+      if (!d.isBurst && d.y < -36) {
+        d.y = h + 32;
+      }
+
+      if (d.y > -48 && d.y < h + 60) {
+        drawBrassDiya(ctx, d);
+      }
     });
 
     ctx.restore();
@@ -393,7 +541,15 @@
     if (openInviteLabel) openInviteLabel.textContent = 'Opening…';
     if (skipCoverBtn) skipCoverBtn.classList.remove('hidden');
 
-    openingTimer = setTimeout(closeCoverNow, prefersReducedMotion ? 100 : 1200);
+    if (!prefersReducedMotion) {
+      spawnOpeningDiyaBurst();
+      startDustLoop();
+    }
+
+    const durationMs = prefersReducedMotion
+      ? 100
+      : (CONFIG.COVER_THEME === 'diagonal-split' ? 1350 : 1200);
+    openingTimer = setTimeout(closeCoverNow, durationMs);
   }
 
   if (openInviteBtn) openInviteBtn.addEventListener('click', startOpenSequence);
@@ -643,7 +799,7 @@
   const FILTERS = [
     { key: 'all', label: 'All (' + EVENTS.length + ')' },
     { key: 'day1', label: '19 फ़रवरी • मंगल उत्सव (' + day1Count + ')' },
-    { key: 'day2', label: '20 फ़रवरी • शुभ विवाह (' + day2Count + ')' }
+    { key: 'day2', label: '20 फ़रवरी • बारात एवं शुभ विवाह (' + day2Count + ')' }
   ];
 
   function renderFilterButtons() {
@@ -681,7 +837,7 @@
             '<img src="' + ev.image + '" alt="' + ev.hindiTitle + ' — ' + ev.subtitle + '" class="event-media-img" loading="lazy" />' +
             '<div class="event-media-scrim" aria-hidden="true"></div>' +
             '<span class="absolute top-3.5 left-3.5 z-10 rounded-full bg-[#3A0A16]/90 border border-[#E6CB91]/60 px-3 py-1 font-hindi text-[11px] font-semibold text-[#F6E8C6] shadow-md backdrop-blur-sm">' + ev.tag + '</span>' +
-            '<span class="event-time-pill absolute bottom-3.5 right-3.5 z-10 rounded-full px-3.5 py-1 text-xs font-bold tracking-wide">' + ev.timeLabel + '</span>' +
+            '<span class="event-time-pill font-hindi absolute bottom-3.5 right-3.5 z-10 rounded-full px-3.5 py-1 text-xs font-bold tracking-wide">' + ev.timeLabel + '</span>' +
           '</div>' +
           '<div class="p-6 flex-1 flex flex-col">' +
             '<h3 class="font-hindi-display text-2xl font-bold text-[#3A0A16] leading-snug">' + ev.hindiTitle + '</h3>' +
@@ -689,7 +845,7 @@
             '<div class="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-[#5E1224]">' +
               '<span class="rounded-md border border-[#B08A42]/45 bg-[#F4EAD8] px-2.5 py-0.5">' + ev.dateLabel + '</span>' +
             '</div>' +
-            '<p class="mt-3 text-sm text-[#58343B] leading-relaxed">' + ev.desc + '</p>' +
+            '<p class="mt-3 font-hindi text-sm text-[#58343B] leading-relaxed">' + ev.desc + '</p>' +
           '</div>' +
         '</article>'
       );
@@ -708,7 +864,7 @@
           '<input type="checkbox" name="rsvpEvents" data-event-id="' + ev.id + '" value="' + ev.hindiTitle + ' (' + ev.subtitle + ')" />' +
           '<span class="text-sm leading-tight">' +
             '<span class="block font-hindi font-semibold text-[#F6E8C6]">' + ev.hindiTitle + '</span>' +
-            '<span class="block text-xs text-[#E6CB91]/80 mt-0.5">' + ev.subtitle + ' &bull; ' + ev.dateLabel + '</span>' +
+            '<span class="block text-xs text-[#E6CB91]/80 mt-0.5">' + ev.subtitle + ' &bull; ' + ev.dateLabel + ' &bull; ' + ev.timeLabel + '</span>' +
           '</span>' +
         '</label>'
       );

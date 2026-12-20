@@ -68,7 +68,7 @@ function setupSheets() {
     'Haldi Samaroh (19 Feb 3:15 PM)',
     'Mahila Sangeet (19 Feb 4:30 PM)',
     'Preetibhoj (19 Feb 7:30 PM)',
-    'Shubh Vivah (20 Feb)',
+    'Baraat & Shubh Vivah (20 Feb — गोधूलि वेला)',
     'Blessings / Note'
   ];
 
@@ -88,7 +88,7 @@ function setupSheets() {
   rsvpSheet.setFrozenRows(1);
 
   // Set Comfortable Column Widths
-  var widths = [165, 190, 145, 110, 310, 185, 195, 205, 195, 205, 185, 165, 250];
+  var widths = [165, 190, 145, 110, 310, 185, 195, 205, 195, 205, 185, 245, 250];
   for (var i = 0; i < widths.length; i++) {
     rsvpSheet.setColumnWidth(i + 1, widths[i]);
   }
@@ -137,7 +137,7 @@ function setupSheets() {
     ['Haldi Samaroh — हल्दी समारोह (19 Feb • 3:15 PM)', '=SUM(RSVPs!I2:I1000)', 'Confirmed guests for Haldi Samaroh'],
     ['Mahila Sangeet — महिला संगीत (19 Feb • 4:30 PM)', '=SUM(RSVPs!J2:J1000)', 'Confirmed guests for Mahila Sangeet'],
     ['Preetibhoj — प्रीतिभोज (19 Feb • 7:30 PM)', '=SUM(RSVPs!K2:K1000)', 'Confirmed guests for Preetibhoj'],
-    ['Shubh Vivah — शुभ विवाह एवं बारात (20 Feb)', '=SUM(RSVPs!L2:L1000)', 'Confirmed guests for Shubh Vivah']
+    ['Baraat & Shubh Vivah — बारात एवं शुभ विवाह (20 Feb • गोधूलि वेला)', '=SUM(RSVPs!L2:L1000)', 'Confirmed guests for Baraat & Shubh Vivah']
   ];
 
   summarySheet.getRange(4, 1, tableRows.length, 3).setValues(tableRows);
@@ -168,7 +168,7 @@ function setupSheets() {
 
   summarySheet.getRange('A4:C13').setBorder(true, true, true, true, true, true, '#B08A42', SpreadsheetApp.BorderStyle.SOLID);
 
-  summarySheet.setColumnWidth(1, 360);
+  summarySheet.setColumnWidth(1, 410);
   summarySheet.setColumnWidth(2, 120);
   summarySheet.setColumnWidth(3, 260);
 
@@ -262,7 +262,7 @@ function testSampleRsvp() {
         guestName: 'Sample Test Guest',
         phone: '+91 98000 00000',
         totalGuests: 4,
-        functions: 'घृतपान (Ghritpaan), हल्दी समारोह (Haldi Samaroh), प्रीतिभोज (Preetibhoj), शुभ विवाह एवं बारात (Shubh Vivah & Baraat)',
+        functions: 'घृतपान (Ghritpaan), हल्दी समारोह (Haldi Samaroh), प्रीतिभोज (Preetibhoj), बारात एवं शुभ विवाह (Baraat & Shubh Vivah)',
         ghritpaan: 4,
         kalash: 0,
         mayra: 0,
