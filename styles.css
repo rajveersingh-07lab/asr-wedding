@@ -766,7 +766,7 @@ body {
     bottom: max(14px, env(safe-area-inset-bottom));
     left: 14px;
   }
-  .audio-fab span {
+  .audio-fab #audioBtnLabel {
     display: none;
   }
 }

@@ -680,7 +680,7 @@
           '<div class="event-media-frame">' +
             '<img src="' + ev.image + '" alt="' + ev.hindiTitle + ' — ' + ev.subtitle + '" class="event-media-img" loading="lazy" />' +
             '<div class="event-media-scrim" aria-hidden="true"></div>' +
-            '<span class="absolute top-3.5 left-3.5 z-10 rounded-full bg-[#4A0E1C]/92 border border-[#E6CB91]/55 px-3 py-1 font-hindi text-[11px] font-semibold text-[#F6E8C6] shadow-md backdrop-blur-xs">' + ev.tag + '</span>' +
+            '<span class="absolute top-3.5 left-3.5 z-10 rounded-full bg-[#3A0A16]/90 border border-[#E6CB91]/60 px-3 py-1 font-hindi text-[11px] font-semibold text-[#F6E8C6] shadow-md backdrop-blur-sm">' + ev.tag + '</span>' +
             '<span class="event-time-pill absolute bottom-3.5 right-3.5 z-10 rounded-full px-3.5 py-1 text-xs font-bold tracking-wide">' + ev.timeLabel + '</span>' +
           '</div>' +
           '<div class="p-6 flex-1 flex flex-col">' +
