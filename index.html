@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Abhimanyu Singh Rathore — Royal Wedding Theme Demo | 21 February 2027</title>
-  <meta name="description" content="Royal Rajputana wedding invitation theme preview for Abhimanyu Singh Rathore (Groom's Side) — 21 February 2027, Royal Mayura Palace, Foy Sagar Road, Ajmer." />
-  <meta property="og:title" content="Abhimanyu Singh Rathore — शुभ विवाह | 21 February 2027" />
-  <meta property="og:description" content="Royal Rajputana theme preview — Groom's Side invitation. Venue: Royal Mayura Palace, Foy Sagar Road, Ajmer." />
+  <title>Abhimanyu Singh Chandawat &amp; Ashwini Shekhawat — शुभ विवाह | 19–20 February 2027</title>
+  <meta name="description" content="Royal Rajputana wedding invitation for Abhimanyu Singh Chandawat &amp; Ashwini Shekhawat — 19–20 February 2027, Royal Mayura Palace, Foy Sagar Road, Ajmer." />
+  <meta property="og:title" content="Abhimanyu Singh Chandawat &amp; Ashwini Shekhawat — शुभ विवाह | 19–20 February 2027" />
+  <meta property="og:description" content="Kunwar Jagdish Singh Chandawat &amp; Smt. Suman Kanwar cordially invite you to the wedding celebrations of Abhimanyu Singh Chandawat &amp; Ashwini Shekhawat at Royal Mayura Palace, Ajmer." />
   <meta property="og:type" content="website" />
 
   <!-- Tailwind Play CDN for layout utilities -->
@@ -99,10 +99,17 @@
   </div>
 
   <!-- =========================================================================
-       ROYAL VELVET COVER OVERLAY (Opening Veil + Gold Dust Canvas)
+       ROYAL VELVET COVER OVERLAY (Parting Velvet Curtains + Gold Dust & Rose Petals)
        ========================================================================= -->
   <div id="coverOverlay" class="cover-overlay" role="dialog" aria-modal="true" aria-label="Royal Wedding Invitation Cover">
-    <div class="jaali-overlay" aria-hidden="true"></div>
+    <!-- Parting Velvet Curtain Panels -->
+    <div class="curtain-panel curtain-left" aria-hidden="true">
+      <div class="jaali-overlay"></div>
+    </div>
+    <div class="curtain-panel curtain-right" aria-hidden="true">
+      <div class="jaali-overlay"></div>
+    </div>
+
     <canvas id="goldDustCanvas" aria-hidden="true"></canvas>
 
     <div class="cover-card">
@@ -130,36 +137,44 @@
         </p>
 
         <!-- Groom Name -->
-        <h1 class="mt-5 font-editorial text-4xl sm:text-5xl font-semibold text-gold-foil leading-[1.15] tracking-wide px-2">
-          Abhimanyu Singh<br/>Rathore
+        <h1 class="mt-4 font-editorial text-3xl sm:text-5xl font-semibold text-gold-foil leading-[1.15] tracking-wide px-2">
+          Abhimanyu Singh<br/>Chandawat
         </h1>
-
-        <p class="mt-2 font-hindi-display text-lg sm:text-xl text-[#F6E8C6]/90">
-          अभिमन्यु सिंह राठौड़
+        <p class="mt-1.5 font-hindi-display text-base sm:text-lg text-[#F6E8C6]/90">
+          अभिमन्यु सिंह चंदावत
         </p>
 
-        <!-- Subtle Blank Slot for Bride Name -->
-        <div class="mt-3 inline-flex items-center gap-2 rounded-full border border-[#E6CB91]/35 bg-[#2A0610]/45 px-4 py-1 text-[11px] text-[#E6CB91]/85 tracking-wide">
-          <span class="font-hindi text-[#F6E8C6]/90">संग</span>
-          <span class="font-editorial italic text-sm text-[#F6E8C6]/80">[ Bride’s Name — Coming Soon ]</span>
+        <!-- संग / with -->
+        <div class="mt-2.5 inline-flex items-center gap-2 rounded-full border border-[#E6CB91]/35 bg-[#2A0610]/50 px-4 py-0.5 text-xs text-[#E6CB91]/90 tracking-wide">
+          <span class="font-hindi text-[#F6E8C6]">संग</span>
+          <span class="text-[#E6CB91]/60">/</span>
+          <span class="font-editorial italic text-sm text-[#F6E8C6]">with</span>
         </div>
 
+        <!-- Bride Name -->
+        <p class="mt-2.5 font-editorial text-2xl sm:text-4xl font-semibold text-gold-foil leading-[1.15] tracking-wide px-2">
+          Ashwini Shekhawat
+        </p>
+        <p class="mt-1 font-hindi-display text-base sm:text-lg text-[#F6E8C6]/90">
+          अश्विनी शेखावत
+        </p>
+
         <!-- Confirmed Date & City Pill -->
-        <div class="mt-5 bandhani-divider" style="max-width:220px;color:#E6CB91">
+        <div class="mt-4 bandhani-divider" style="max-width:220px;color:#E6CB91">
           <svg class="w-8 h-3.5 shrink-0"><use href="#icon-knot"/></svg>
         </div>
 
         <p class="mt-3 font-royal text-xs sm:text-sm tracking-[0.24em] text-[#F6E8C6]">
-          21 FEBRUARY 2027 &bull; AJMER
+          19–20 FEBRUARY 2027 &bull; AJMER
         </p>
 
         <!-- Subtle Blessing -->
-        <p class="mt-3 max-w-sm font-editorial italic text-sm sm:text-base text-[#F2E6CE]/85 leading-relaxed">
-          “A royal celebration of tradition, grace, and togetherness. Theme preview crafted for the Rathore family.”
+        <p class="mt-2.5 max-w-sm font-editorial italic text-sm sm:text-base text-[#F2E6CE]/85 leading-relaxed">
+          “A royal celebration of tradition, grace, and togetherness — hosted with warmth by the Chandawat family.”
         </p>
 
         <!-- Circular Royal Wax & Brass Seal Button -->
-        <button id="openInviteBtn" type="button" class="open-invite-btn mt-7 inline-flex flex-col items-center gap-3.5 focus:outline-none">
+        <button id="openInviteBtn" type="button" class="open-invite-btn mt-6 inline-flex flex-col items-center gap-3.5 focus:outline-none">
           <span class="royal-seal-circle gold-sheen-wrap">
             <svg class="absolute inset-1.5 w-[calc(100%-12px)] h-[calc(100%-12px)] text-[#E6CB91]/75" viewBox="0 0 100 100" fill="none" aria-hidden="true">
               <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="1" stroke-dasharray="2.5 3.5"/>
@@ -167,7 +182,7 @@
               <circle cx="50" cy="50" r="34" stroke="currentColor" stroke-width="0.9"/>
             </svg>
             <span class="relative z-10 flex flex-col items-center leading-none">
-              <span class="font-hindi-display text-3xl text-[#F6E8C6] drop-shadow">अ</span>
+              <span class="font-hindi-display text-xl sm:text-2xl text-[#F6E8C6] drop-shadow tracking-tight">अ | अ</span>
               <span class="font-royal text-[8px] uppercase tracking-[0.26em] text-[#E6CB91] mt-1">Vivah</span>
             </span>
           </span>
@@ -195,17 +210,17 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
       <a href="#top" class="flex items-center gap-2.5 sm:gap-3 min-w-0 pr-2 group">
         <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#B08A42]/80 bg-[#4A0E1C] text-[#F2D89F] shadow-sm">
-          <span class="font-royal text-[11px] font-bold tracking-wider">ASR</span>
+          <span class="font-royal text-[11px] font-bold tracking-wider">A | A</span>
         </span>
         <div class="leading-tight min-w-0">
           <span class="hidden sm:block font-editorial text-xl font-bold text-[#3A0A16] tracking-wide whitespace-nowrap">
-            Abhimanyu Singh Rathore
+            Abhimanyu &amp; Ashwini
           </span>
           <span class="block sm:hidden font-editorial text-[17px] font-bold text-[#3A0A16] tracking-wide truncate">
-            A. S. Rathore
+            Abhimanyu &amp; Ashwini
           </span>
           <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7E5B20] whitespace-nowrap">
-            21 Feb 2027 &bull; Ajmer
+            19–20 Feb 2027 &bull; Ajmer
           </span>
         </div>
       </a>
@@ -237,21 +252,32 @@
         <a href="#saveDate" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#F1E6D2]">Save the Date</a>
         <a href="#countdown" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#F1E6D2]">Countdown</a>
         <a href="#events" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#F1E6D2]">Wedding Events (कार्यक्रम)</a>
-        <a href="#story" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#F1E6D2]">Story &amp; Frames</a>
+        <a href="#story" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#F1E6D2]">Story &amp; Portraits</a>
         <a href="#venue" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#F1E6D2]">Venue &amp; Map</a>
-        <a href="#rsvp" class="mobile-nav-link mt-1 btn-maroon py-2.5 text-xs uppercase tracking-[0.14em]">RSVP Preview</a>
+        <a href="#rsvp" class="mobile-nav-link mt-1 btn-maroon py-2.5 text-xs uppercase tracking-[0.14em]">RSVP</a>
       </div>
     </div>
   </header>
 
   <main id="top">
     <!-- =======================================================================
-         SECTION 1 — HERO & FORMAL INVITATION CARD (Blank Image Slots)
+         SECTION 1 — HERO & FORMAL INVITATION CARD (Royal Palace Banner + Ganesh Crest)
          ======================================================================= -->
     <section class="silk-ivory-bg py-8 sm:py-14">
       <div class="mx-auto max-w-4xl px-4 sm:px-6">
         <div class="gotapatti-card rounded-3xl overflow-hidden reveal-on-scroll is-visible">
           <div class="zari-ribbon"></div>
+
+          <!-- Full-Width Royal Palace Header Banner with Smooth Ivory Bottom Fade -->
+          <div class="hero-palace-banner">
+            <img
+              src="./images/hero-palace-banner.jpg"
+              alt="Royal Rajputana Palace Banner — Royal Mayura Palace, Ajmer"
+              class="hero-palace-img"
+              loading="eager"
+            />
+            <div class="hero-palace-fade" aria-hidden="true"></div>
+          </div>
 
           <!-- Corner Embroidery Knots -->
           <svg class="corner-ornament corner-tl"><use href="#icon-corner"/></svg>
@@ -262,28 +288,30 @@
           <!-- Faint Lotus / Mayura Watermark -->
           <svg class="watermark-crest" aria-hidden="true"><use href="#icon-mandala"/></svg>
 
-          <div class="relative z-10 px-6 py-10 sm:px-12 sm:py-14 text-center">
-            <!-- Top Jharokha Arch -->
-            <svg class="mx-auto w-60 sm:w-72 h-14 text-[#B08A42]" aria-hidden="true">
-              <use href="#icon-jharokha-crest"/>
-            </svg>
-
-            <!-- Blank Ornamental Emblem / Ganesh Ji Slot (No Image Added) -->
-            <div class="mx-auto mt-2 flex h-24 w-24 sm:h-28 sm:w-28 flex-col items-center justify-center rounded-2xl border border-dashed border-[#B08A42]/80 bg-[#F7EFE0]/85 px-2 shadow-inner">
-              <span class="font-hindi-display text-2xl text-[#5E1224]">ॐ</span>
-              <span class="mt-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#7E5B20] leading-tight">
-                Ganesh / Crest<br/>Image Slot
-              </span>
+          <div class="relative z-10 px-6 pb-10 sm:px-12 sm:pb-14 text-center">
+            <!-- Overlapping Ganesha Medallion Crest -->
+            <div class="ganesh-medallion mx-auto -mt-14 sm:-mt-16">
+              <img
+                src="./images/ganesh-crest.jpg"
+                alt="Shri Ganesh Ji"
+                class="ganesh-medallion-img"
+                loading="eager"
+              />
             </div>
 
             <!-- Sacred Shloka (Hindi/Sanskrit) -->
-            <p class="mt-6 font-hindi-display text-base sm:text-lg text-[#5E1224] leading-relaxed max-w-xl mx-auto">
+            <p class="mt-5 font-hindi-display text-base sm:text-lg text-[#5E1224] leading-relaxed max-w-xl mx-auto">
               ॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br/>
               निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
             </p>
 
+            <!-- Top Jharokha Arch -->
+            <svg class="mx-auto mt-3 w-56 sm:w-68 h-12 text-[#B08A42]" aria-hidden="true">
+              <use href="#icon-jharokha-crest"/>
+            </svg>
+
             <!-- Shubh Vivah Pill -->
-            <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
               <span class="inline-flex items-center gap-2 rounded-full border border-[#B08A42]/65 bg-[#F1E6D2]/90 px-5 py-1.5 text-xs font-semibold text-[#4A0E1C] shadow-sm">
                 <span class="font-hindi">शुभ विवाह</span>
                 <span class="text-[#B08A42]">&bull;</span>
@@ -294,26 +322,35 @@
               </span>
             </div>
 
-            <!-- Placeholder Host Line (auto-shrinks on narrow screens) -->
-            <div class="mt-8 space-y-3">
-              <p id="hostNameLine" class="font-editorial text-[clamp(0.95rem,2.6vw,1.65rem)] font-semibold text-[#4A0E1C] whitespace-nowrap overflow-hidden">
-                [ Parents / Family Name — To Be Added Later ]
+            <!-- Formal Groom's Side Host Line (English + Hindi) -->
+            <div class="mt-8 space-y-2.5">
+              <p id="hostNameLine" class="font-editorial text-[clamp(0.95rem,2.6vw,1.65rem)] font-bold text-[#4A0E1C] whitespace-nowrap overflow-hidden">
+                Kunwar Jagdish Singh Chandawat &amp; Smt. Suman Kanwar
+              </p>
+              <p class="font-hindi-display text-sm sm:text-base font-medium text-[#7E5B20]">
+                कुँवर जगदीश सिंह चंदावत एवं श्रीमती सुमन कँवर
               </p>
 
-              <p class="font-editorial italic text-base sm:text-xl text-[#58343B] max-w-xl mx-auto leading-relaxed">
+              <p class="pt-1 font-editorial italic text-base sm:text-xl text-[#58343B] max-w-xl mx-auto leading-relaxed">
                 cordially invite you and your family to grace the auspicious wedding celebrations of their beloved son
               </p>
 
               <!-- Groom First (Groom's Side) -->
               <div class="pt-5">
-                <h2 class="font-editorial text-4xl sm:text-6xl font-bold text-[#4A0E1C] tracking-wide leading-[1.12]">
-                  Abhimanyu Singh Rathore
+                <p class="font-hindi text-xs font-semibold uppercase tracking-[0.18em] text-[#7E5B20]">
+                  वर &bull; Groom
+                </p>
+                <h2 class="mt-1 font-editorial text-4xl sm:text-6xl font-bold text-[#4A0E1C] tracking-wide leading-[1.12]">
+                  Abhimanyu Singh Chandawat
                 </h2>
                 <p class="mt-2 font-hindi-display text-xl sm:text-2xl text-[#7E5B20]">
-                  अभिमन्यु सिंह राठौड़
+                  अभिमन्यु सिंह चंदावत
                 </p>
-                <p class="mt-1.5 text-xs sm:text-sm font-medium text-[#6F4A51]">
-                  (S/o [ Mother’s &amp; Father’s Name — Pending ])
+                <p class="mt-2 text-xs sm:text-sm font-medium text-[#58343B]">
+                  S/o Kunwar Jagdish Singh Chandawat &amp; Smt. Suman Kanwar
+                </p>
+                <p class="mt-0.5 font-hindi text-xs sm:text-sm text-[#7E5B20]">
+                  कुँवर जगदीश सिंह चंदावत एवं श्रीमती सुमन कँवर के सुपुत्र
                 </p>
               </div>
 
@@ -326,13 +363,22 @@
                 </span>
               </div>
 
-              <!-- Bride Blank Slot -->
-              <div class="mx-auto max-w-md rounded-2xl border border-dashed border-[#B08A42]/70 bg-[#F7EFE0]/55 px-6 py-4">
-                <p class="font-editorial italic text-2xl sm:text-3xl font-semibold text-[#6F4A51]">
-                  [ Bride’s Name ]
+              <!-- Bride Details (English + Hindi) -->
+              <div class="mx-auto max-w-xl rounded-2xl border border-[#B08A42]/50 bg-[#F7EFE0]/70 px-6 py-5 shadow-sm">
+                <p class="font-hindi text-xs font-semibold uppercase tracking-[0.18em] text-[#7E5B20]">
+                  वधू &bull; Bride
                 </p>
-                <p class="mt-1 text-xs font-medium text-[#7E5B20]">
-                  (D/o [ Bride’s Parents &amp; Details — To Be Added Later ])
+                <h3 class="mt-1 font-editorial text-3xl sm:text-5xl font-bold text-[#4A0E1C] tracking-wide leading-[1.14]">
+                  Ashwini Shekhawat
+                </h3>
+                <p class="mt-1.5 font-hindi-display text-xl sm:text-2xl text-[#7E5B20]">
+                  अश्विनी शेखावत
+                </p>
+                <p class="mt-2 text-xs sm:text-sm font-medium text-[#58343B]">
+                  D/o Shri Govind Singh Shekhawat &amp; Smt. Sanyogita Kanwar
+                </p>
+                <p class="mt-0.5 font-hindi text-xs sm:text-sm text-[#7E5B20]">
+                  श्री गोविंद सिंह शेखावत एवं श्रीमती संयोगिता कँवर की सुपुत्री
                 </p>
               </div>
             </div>
@@ -346,16 +392,16 @@
 
                 <div class="scratch-card-frame mt-4">
                   <div class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center gold-sheen-wrap">
-                    <span class="rounded-full border border-[#E6CB91]/45 bg-[#2B0610]/55 px-3.5 py-0.5 font-royal text-[10px] font-semibold uppercase tracking-[0.24em] text-[#E6CB91]">
-                      विवाह तिथि &bull; Wedding Date
+                    <span class="rounded-full border border-[#E6CB91]/45 bg-[#2B0610]/55 px-3.5 py-0.5 font-royal text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E6CB91]">
+                      विवाह तिथि &bull; Save The Dates
                     </span>
-                    <p class="mt-3 font-royal text-3xl sm:text-4xl font-bold text-gold-foil tracking-wider leading-tight">
-                      21 February
+                    <p class="mt-3 font-royal text-2xl sm:text-3xl font-bold text-gold-foil tracking-wider leading-tight">
+                      19 &amp; 20 February 2027
                     </p>
-                    <p class="mt-1 font-royal text-sm sm:text-base tracking-[0.28em] text-[#E6CB91]">
-                      2027 &bull; रविवार
+                    <p class="mt-1.5 font-hindi text-sm sm:text-base font-semibold text-[#E6CB91]">
+                      शुभ विवाह &bull; 20 फ़रवरी (शनिवार)
                     </p>
-                    <p class="mt-2 font-editorial italic text-sm text-[#F2E6CE]/85">
+                    <p class="mt-1.5 font-editorial italic text-sm text-[#F2E6CE]/85">
                       Royal Mayura Palace, Ajmer
                     </p>
                   </div>
@@ -388,7 +434,7 @@
     </section>
 
     <!-- =======================================================================
-         SECTION 2 — LIVE COUNTDOWN BAND (21 February 2027)
+         SECTION 2 — LIVE COUNTDOWN BAND (19 February 2027 • 8:15 AM IST)
          ======================================================================= -->
     <section id="countdown" class="velvet-maroon-band py-16 sm:py-20 overflow-hidden">
       <div class="brass-scallop-top" aria-hidden="true"></div>
@@ -398,11 +444,14 @@
         <p class="font-hindi-display text-xl sm:text-2xl text-[#E6CB91]">
           मांगलिक क्षण की प्रतीक्षा
         </p>
-        <h2 class="mt-2 font-royal text-2xl sm:text-4xl font-semibold text-gold-foil tracking-[0.12em]">
-          21 February 2027
+        <h2 class="mt-2 font-royal text-2xl sm:text-4xl font-semibold text-gold-foil tracking-[0.1em]">
+          19 February 2027 &bull; 8:15 AM
         </h2>
-        <p class="mt-2 text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-[#E6CB91]/80">
-          Royal Mayura Palace, Ajmer &bull; Time To Be Finalized
+        <p class="mt-2 text-xs sm:text-sm font-medium tracking-[0.14em] text-[#E6CB91]/90">
+          First Ceremony: <span class="font-hindi font-semibold">घृतपान</span> &bull; Ghritpaan &bull; Royal Mayura Palace, Ajmer
+        </p>
+        <p class="mt-1 font-hindi text-xs sm:text-sm text-[#F2E6CE]/80">
+          शुभ विवाह: शनिवार, 20 फ़रवरी 2027
         </p>
 
         <div class="mt-9 grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5 max-w-2xl mx-auto">
@@ -428,8 +477,7 @@
     </section>
 
     <!-- =======================================================================
-         SECTION 3 — WEDDING EVENTS SCHEDULE SKELETON
-         (Ceremony names in Hindi; dates/timings marked TBD except 21 February)
+         SECTION 3 — WEDDING EVENTS SCHEDULE (19 & 20 February 2027)
          ======================================================================= -->
     <section id="events" class="silk-ivory-bg py-16 sm:py-24">
       <div class="mx-auto max-w-5xl px-4 sm:px-6">
@@ -441,7 +489,7 @@
             Wedding Events
           </h2>
           <p class="mt-2 font-editorial italic text-base sm:text-lg text-[#58343B]">
-            Sample layout — exact dates, muhurat, and timings will be updated later.
+            Two auspicious days of Rajputana rituals, folk music, and family celebrations at Royal Mayura Palace, Ajmer.
           </p>
 
           <div class="mt-5 bandhani-divider">
@@ -460,7 +508,7 @@
     </section>
 
     <!-- =======================================================================
-         SECTION 4 — STORY & 3 BLANK ORNAMENTAL PHOTO FRAMES (Zero Images)
+         SECTION 4 — STORY & 3 BLANK ORNAMENTAL PORTRAIT FRAMES (Ready for Family Photos)
          ======================================================================= -->
     <section id="story" class="parchment-band py-16 sm:py-24">
       <div class="mx-auto max-w-5xl px-4 sm:px-6">
@@ -472,22 +520,25 @@
             Our Story &amp; Portraits
           </h2>
           <p class="mt-2 font-editorial italic text-base sm:text-lg text-[#58343B]">
-            Frames intentionally left blank for this theme preview — photos &amp; text will be added later.
+            Two families, one cherished bond — portrait frames reserved for Abhimanyu &amp; Ashwini.
           </p>
         </div>
 
-        <!-- Blank Story Card -->
+        <!-- Couple Story Card -->
         <div class="gotapatti-subcard rounded-2xl mt-8 p-7 sm:p-10 text-center max-w-3xl mx-auto reveal-on-scroll">
           <p class="font-hindi-display text-lg text-[#7E5B20]">॥ सप्तपदी &bull; एक नूतन यात्रा ॥</p>
           <h3 class="mt-2 font-editorial text-3xl sm:text-4xl font-semibold text-[#3A0A16]">
-            Abhimanyu Singh Rathore &amp; [ Bride’s Name ]
+            Abhimanyu Singh Chandawat &amp; Ashwini Shekhawat
           </h3>
+          <p class="mt-1 font-hindi-display text-base sm:text-lg text-[#7E5B20]">
+            अभिमन्यु सिंह चंदावत संग अश्विनी शेखावत
+          </p>
           <p class="mt-4 font-editorial italic text-base sm:text-lg text-[#58343B] max-w-xl mx-auto leading-relaxed">
-            [ A short family introduction, couple story, and custom wedding hashtag will appear here once finalized. ]
+            With the blessings of elders and the warmth of loved ones, the Chandawat and Shekhawat families come together in Ajmer to celebrate a union rooted in heritage, grace, and lifelong companionship.
           </p>
         </div>
 
-        <!-- 3 Blank Jharokha Portrait Frames -->
+        <!-- 3 Blank Jharokha Portrait Frames (Ready for Real Family Photos) -->
         <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 reveal-on-scroll">
           <!-- Groom Frame -->
           <article class="gotapatti-subcard rounded-2xl overflow-hidden flex flex-col">
@@ -499,15 +550,15 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 16l-5-5-6 6-2-2-5 5"/>
                 </svg>
                 <span class="mt-3 font-royal text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7E5B20]">
-                  Photo Slot Blank
+                  Portrait Frame
                 </span>
-                <span class="mt-1 text-xs text-[#6F4A51]">4 : 5 Portrait Frame</span>
+                <span class="mt-1 text-xs text-[#6F4A51]">4 : 5 Royal Jharokha</span>
               </div>
             </div>
             <div class="p-5 text-center border-t border-[#B08A42]/30 bg-[#FFFDF9]">
-              <p class="font-hindi text-xs font-semibold text-[#7E5B20]">वर</p>
-              <h4 class="mt-0.5 font-editorial text-2xl font-bold text-[#3A0A16]">Abhimanyu Singh Rathore</h4>
-              <p class="mt-1 text-xs text-[#6F4A51] italic">Groom’s portrait will be placed here</p>
+              <p class="font-hindi text-xs font-semibold text-[#7E5B20]">वर &bull; Groom</p>
+              <h4 class="mt-0.5 font-editorial text-2xl font-bold text-[#3A0A16]">Abhimanyu Singh Chandawat</h4>
+              <p class="mt-0.5 font-hindi text-xs text-[#7E5B20]">अभिमन्यु सिंह चंदावत</p>
             </div>
           </article>
 
@@ -521,15 +572,15 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 16l-5-5-6 6-2-2-5 5"/>
                 </svg>
                 <span class="mt-3 font-royal text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7E5B20]">
-                  Photo Slot Blank
+                  Portrait Frame
                 </span>
-                <span class="mt-1 text-xs text-[#6F4A51]">4 : 5 Portrait Frame</span>
+                <span class="mt-1 text-xs text-[#6F4A51]">4 : 5 Royal Jharokha</span>
               </div>
             </div>
             <div class="p-5 text-center border-t border-[#B08A42]/30 bg-[#FFFDF9]">
-              <p class="font-hindi text-xs font-semibold text-[#7E5B20]">वधू</p>
-              <h4 class="mt-0.5 font-editorial italic text-2xl font-semibold text-[#6F4A51]">[ Bride’s Name ]</h4>
-              <p class="mt-1 text-xs text-[#6F4A51] italic">Bride’s details &amp; photo coming soon</p>
+              <p class="font-hindi text-xs font-semibold text-[#7E5B20]">वधू &bull; Bride</p>
+              <h4 class="mt-0.5 font-editorial text-2xl font-bold text-[#3A0A16]">Ashwini Shekhawat</h4>
+              <p class="mt-0.5 font-hindi text-xs text-[#7E5B20]">अश्विनी शेखावत</p>
             </div>
           </article>
 
@@ -543,15 +594,15 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 16l-5-5-6 6-2-2-5 5"/>
                 </svg>
                 <span class="mt-3 font-royal text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7E5B20]">
-                  Photo Slot Blank
+                  Portrait Frame
                 </span>
-                <span class="mt-1 text-xs text-[#6F4A51]">4 : 5 Portrait Frame</span>
+                <span class="mt-1 text-xs text-[#6F4A51]">4 : 5 Royal Jharokha</span>
               </div>
             </div>
             <div class="p-5 text-center border-t border-[#B08A42]/30 bg-[#FFFDF9]">
-              <p class="font-hindi text-xs font-semibold text-[#7E5B20]">एक साथ</p>
-              <h4 class="mt-0.5 font-editorial text-2xl font-bold text-[#3A0A16]">Together Forever</h4>
-              <p class="mt-1 text-xs text-[#6F4A51] italic">Couple photograph slot</p>
+              <p class="font-hindi text-xs font-semibold text-[#7E5B20]">एक साथ &bull; Together</p>
+              <h4 class="mt-0.5 font-editorial text-2xl font-bold text-[#3A0A16]">Abhimanyu &amp; Ashwini</h4>
+              <p class="mt-0.5 font-hindi text-xs text-[#7E5B20]">अभिमन्यु एवं अश्विनी</p>
             </div>
           </article>
         </div>
@@ -619,37 +670,48 @@
           </p>
         </div>
 
-        <!-- Family Compliments & Theme Note Row -->
+        <!-- Family Compliments & Warm Welcome Row -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal-on-scroll">
           <div class="gotapatti-subcard rounded-2xl p-7 text-center flex flex-col justify-center">
-            <p class="font-hindi text-sm font-semibold text-[#7E5B20]">दर्शनाभिलाषी</p>
+            <p class="font-hindi text-sm font-semibold text-[#7E5B20]">दर्शनाभिलाषी &bull; वर पक्ष</p>
             <h3 class="mt-1 font-editorial text-2xl sm:text-3xl font-bold text-[#3A0A16]">
               With Best Compliments From
             </h3>
             <div class="mt-4 bandhani-divider" style="max-width:160px">
               <svg class="w-8 h-3.5 shrink-0"><use href="#icon-knot"/></svg>
             </div>
-            <div class="mt-5 space-y-2 text-sm text-[#58343B] italic">
-              <p>[ Elder Family Members — Pending ]</p>
-              <p>[ Relatives &amp; Well-Wishers — Pending ]</p>
-              <p>[ Younger Family Members — Pending ]</p>
+            <div class="mt-5 space-y-1.5 text-sm text-[#58343B]">
+              <p class="font-editorial text-lg font-semibold text-[#3A0A16]">
+                Kunwar Jagdish Singh Chandawat &amp; Smt. Suman Kanwar
+              </p>
+              <p class="font-hindi text-xs sm:text-sm text-[#7E5B20]">
+                कुँवर जगदीश सिंह चंदावत एवं श्रीमती सुमन कँवर
+              </p>
+              <p class="pt-1 text-xs text-[#6F4A51] italic">
+                &amp; All Chandawat Family Members, Relatives &amp; Well-Wishers
+              </p>
             </div>
           </div>
 
           <div class="gotapatti-subcard rounded-2xl p-7 text-center flex flex-col justify-center">
-            <p class="font-hindi text-sm font-semibold text-[#7E5B20]">स्वागत आकांक्षी</p>
+            <p class="font-hindi text-sm font-semibold text-[#7E5B20]">स्वागत आकांक्षी &bull; वधू पक्ष</p>
             <h3 class="mt-1 font-editorial text-2xl sm:text-3xl font-bold text-[#3A0A16]">
-              Theme &amp; Color Preview
+              Joining in Celebration
             </h3>
-            <div class="mt-4 flex items-center justify-center gap-3">
-              <span class="h-8 w-8 rounded-full border border-[#B08A42]/60 shadow-sm" style="background:#4A0E1C" title="Velvet Maroon #4A0E1C"></span>
-              <span class="h-8 w-8 rounded-full border border-[#B08A42]/60 shadow-sm" style="background:#B08A42" title="Antique Brass Gold #B08A42"></span>
-              <span class="h-8 w-8 rounded-full border border-[#B08A42]/60 shadow-sm" style="background:#E6CB91" title="Champagne Gold #E6CB91"></span>
-              <span class="h-8 w-8 rounded-full border border-[#B08A42]/60 shadow-sm" style="background:#FAF5EC" title="Silk Ivory #FAF5EC"></span>
+            <div class="mt-4 bandhani-divider" style="max-width:160px">
+              <svg class="w-8 h-3.5 shrink-0"><use href="#icon-knot"/></svg>
             </div>
-            <p class="mt-4 text-xs sm:text-sm text-[#58343B] leading-relaxed">
-              This swatch shows our proposed royal palette: <strong>Antique Maroon</strong>, <strong>Burnished Gold</strong>, and <strong>Warm Silk Ivory</strong> paired with subtle <em>jharokha</em> arches and <em>gotapatti</em> double-line borders.
-            </p>
+            <div class="mt-5 space-y-1.5 text-sm text-[#58343B]">
+              <p class="font-editorial text-lg font-semibold text-[#3A0A16]">
+                Shri Govind Singh Shekhawat &amp; Smt. Sanyogita Kanwar
+              </p>
+              <p class="font-hindi text-xs sm:text-sm text-[#7E5B20]">
+                श्री गोविंद सिंह शेखावत एवं श्रीमती संयोगिता कँवर
+              </p>
+              <p class="pt-1 text-xs text-[#6F4A51] italic">
+                &amp; All Shekhawat Family Members
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -751,17 +813,20 @@
   <!-- Minimal Royal Footer -->
   <footer class="silk-ivory-bg border-t border-[#B08A42]/35 py-10 text-center px-4">
     <p class="font-hindi-display text-lg text-[#5E1224]">॥ शुभम भवतु ॥</p>
-    <p class="mt-1 font-editorial text-2xl font-bold text-[#3A0A16]">
-      Abhimanyu Singh Rathore
+    <p class="mt-1 font-editorial text-2xl sm:text-3xl font-bold text-[#3A0A16]">
+      Abhimanyu Singh Chandawat &amp; Ashwini Shekhawat
     </p>
-    <p class="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#7E5B20]">
-      21 February 2027 &bull; Royal Mayura Palace, Ajmer
+    <p class="mt-0.5 font-hindi-display text-sm sm:text-base text-[#7E5B20]">
+      अभिमन्यु सिंह चंदावत संग अश्विनी शेखावत
+    </p>
+    <p class="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#7E5B20]">
+      19–20 February 2027 &bull; Royal Mayura Palace, Ajmer
     </p>
     <div class="mt-4 bandhani-divider" style="max-width:160px">
       <svg class="w-8 h-3.5 shrink-0"><use href="#icon-knot"/></svg>
     </div>
-    <p class="mt-3 text-[11px] text-[#6F4A51]">
-      Royal Rajputana Theme &amp; Color Preview Demo &bull; Details &amp; photos to be added
+    <p class="mt-3 text-xs text-[#6F4A51]">
+      Hosted by Kunwar Jagdish Singh Chandawat, Smt. Suman Kanwar &amp; Family
     </p>
   </footer>
 

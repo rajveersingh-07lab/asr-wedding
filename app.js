@@ -1,8 +1,9 @@
 /* ============================================================================
-   Abhimanyu Singh Rathore — Royal Rajputana Wedding Theme Demo
-   Interactive logic: Gold Dust cover canvas, Scratch-to-Reveal foil with
-   sparkles, live countdown, filterable Hindi/English ceremony cards,
-   scroll reveals, silent music placeholder, address copy & demo RSVP preview.
+   Abhimanyu Singh Chandawat & Ashwini Shekhawat — Royal Rajputana Wedding
+   Interactive logic: Velvet curtain cover + Gold Dust & Rose Petals canvas,
+   Scratch-to-Reveal foil with sparkles, live countdown (19 Feb 2027 8:15 AM),
+   filterable Hindi/English ceremony cards, scroll reveals, 0:39-1:19 looping
+   audio player, address copy & Google Sheet RSVP.
    ============================================================================ */
 
 (function () {
@@ -30,80 +31,87 @@
     'GPS: 26.460438, 74.603688 (Plus Code: 7JRPFJ63+5F)\n' +
     'Maps: https://www.google.com/maps/search/?api=1&query=26.460438,74.603688';
 
-  const WEDDING_TARGET_IST = new Date('2027-02-21T10:00:00+05:30').getTime();
+  const WEDDING_TARGET_IST = new Date('2027-02-19T08:15:00+05:30').getTime();
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Wedding Ceremonies Skeleton (names in Hindi; basic descriptions in English; dates TBD except 21 Feb)
+  // Authentic 19 Feb + 20 Feb 2027 Wedding Schedule
   const EVENTS = [
     {
+      id: 'ghritpaan',
+      dayGroup: 'day1',
+      hindiTitle: 'घृतपान',
+      subtitle: 'Ghritpaan',
+      dateLabel: 'Friday, 19 February 2027',
+      timeLabel: '8:15 AM',
+      tag: '19 फ़रवरी',
+      image: './images/event-ghritpaan.jpg',
+      desc: 'Sacred morning Rajputana ritual invoking ancestral blessings and auspicious beginnings.'
+    },
+    {
+      id: 'kalash',
+      dayGroup: 'day1',
+      hindiTitle: 'कलश पूजन',
+      subtitle: 'Kalash Pujan',
+      dateLabel: 'Friday, 19 February 2027',
+      timeLabel: '9:15 AM',
+      tag: '19 फ़रवरी',
+      image: './images/event-kalash-pujan.jpg',
+      desc: 'Traditional veneration of the sacred Kalash for harmony, prosperity, and divine grace.'
+    },
+    {
+      id: 'mayra',
+      dayGroup: 'day1',
+      hindiTitle: 'मायरा (भात)',
+      subtitle: 'Mayra (Bhaat)',
+      dateLabel: 'Friday, 19 February 2027',
+      timeLabel: '11:00 AM',
+      tag: '19 फ़रवरी',
+      image: './images/event-mayra-bhaat.jpg',
+      desc: 'A heartwarming maternal family tradition of love, gifts, and joyous ceremonial welcome.'
+    },
+    {
       id: 'haldi',
-      dayGroup: 'pre',
+      dayGroup: 'day1',
       hindiTitle: 'हल्दी समारोह',
-      subtitle: 'Haldi Ceremony',
-      dateLabel: 'Date To Be Finalized',
-      timeLabel: 'Time TBD',
-      tag: 'पूर्व विवाह',
-      desc: 'Traditional blessings, auspicious turmeric rituals, and warm family moments.',
-      svgIcon: `
-        <svg class="w-16 h-16 text-[#B08A42]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
-          <circle cx="32" cy="24" r="7" opacity="0.85"/>
-          <path d="M32 10v5M32 33v5M18 24h5M41 24h5M22 14l3.5 3.5M38.5 30.5L42 34M42 14l-3.5 3.5M25.5 30.5L22 34" stroke-linecap="round"/>
-          <path d="M16 42h32c-1 9-7 13-16 13s-15-4-16-13z" fill="rgba(176,138,66,0.12)"/>
-          <path d="M22 42c3-4 17-4 20 0" stroke-linecap="round"/>
-        </svg>`
+      subtitle: 'Haldi Samaroh',
+      dateLabel: 'Friday, 19 February 2027',
+      timeLabel: '3:15 PM',
+      tag: '19 फ़रवरी',
+      image: './images/event-haldi.jpg',
+      desc: 'Auspicious turmeric blessings, floral showers, and cheerful family moments in golden hues.'
     },
     {
       id: 'sangeet',
-      dayGroup: 'pre',
-      hindiTitle: 'मेहंदी एवं संगीत',
-      subtitle: 'Mehendi & Sangeet',
-      dateLabel: 'Date To Be Finalized',
-      timeLabel: 'Time TBD',
-      tag: 'पूर्व विवाह',
-      desc: 'An evening of folk melodies, family performances, and festive togetherness.',
-      svgIcon: `
-        <svg class="w-16 h-16 text-[#B08A42]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M22 46V20l24-6v26" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="17" cy="46" r="5" fill="rgba(176,138,66,0.12)"/>
-          <circle cx="41" cy="40" r="5" fill="rgba(176,138,66,0.12)"/>
-          <path d="M22 27l24-6" stroke-linecap="round" opacity="0.7"/>
-          <path d="M12 16l2 2M15 11v3M51 22l2 2M54 17v3" stroke-linecap="round" opacity="0.65"/>
-        </svg>`
+      dayGroup: 'day1',
+      hindiTitle: 'महिला संगीत',
+      subtitle: 'Mahila Sangeet',
+      dateLabel: 'Friday, 19 February 2027',
+      timeLabel: '4:30 PM',
+      tag: '19 फ़रवरी',
+      image: './images/event-mahila-sangeet.jpg',
+      desc: 'Traditional Rajasthani folk melodies, soulful songs, and celebratory family performances.'
     },
     {
-      id: 'baraat',
-      dayGroup: 'wedding',
-      hindiTitle: 'निकासी एवं बारात',
-      subtitle: 'Nikasi & Baraat',
-      dateLabel: '21 February 2027',
-      timeLabel: 'Time TBD',
-      tag: 'विवाह दिवस',
-      desc: 'The royal groom’s procession departing with traditional music and family celebrations.',
-      svgIcon: `
-        <svg class="w-16 h-16 text-[#B08A42]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M10 46h44" stroke-linecap="round"/>
-          <path d="M16 46V28c0-8 16-14 16-18 0 4 16 10 16 18v18" fill="rgba(176,138,66,0.1)"/>
-          <path d="M25 46V34c0-4 7-7 7-7s7 3 7 7v12"/>
-          <path d="M32 6v4" stroke-linecap="round"/>
-          <circle cx="32" cy="5.5" r="1.5" fill="currentColor"/>
-        </svg>`
+      id: 'preetibhoj',
+      dayGroup: 'day1',
+      hindiTitle: 'प्रीतिभोज',
+      subtitle: 'Preetibhoj',
+      dateLabel: 'Friday, 19 February 2027',
+      timeLabel: '7:30 PM',
+      tag: '19 फ़रवरी',
+      image: './images/event-preetibhoj.jpg',
+      desc: 'A royal evening feast celebrating togetherness with traditional Rajputana hospitality.'
     },
     {
       id: 'vivah',
-      dayGroup: 'wedding',
-      hindiTitle: 'पाणिग्रहण संस्कार एवं फेरे',
-      subtitle: 'Wedding Ceremony',
-      dateLabel: '21 February 2027',
-      timeLabel: 'Time TBD',
-      tag: 'शुभ विवाह',
-      desc: 'Sacred Vedic rituals and Pheras at Royal Mayura Palace, Ajmer as both families unite.',
-      svgIcon: `
-        <svg class="w-16 h-16 text-[#B08A42]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M18 50h28l4-8H14l4 8z" fill="rgba(176,138,66,0.12)" stroke-linejoin="round"/>
-          <path d="M32 14c-6 9-10 14-10 20a10 10 0 0 0 20 0c0-6-4-11-10-20z" fill="rgba(176,138,66,0.16)"/>
-          <path d="M32 24c-2.8 4.4-4.5 7-4.5 9.8a4.5 4.5 0 0 0 9 0c0-2.8-1.7-5.4-4.5-9.8z"/>
-          <circle cx="32" cy="9" r="1.5" fill="currentColor"/>
-        </svg>`
+      dayGroup: 'day2',
+      hindiTitle: 'शुभ विवाह एवं बारात',
+      subtitle: 'Shubh Vivah & Baraat',
+      dateLabel: 'Saturday, 20 February 2027',
+      timeLabel: 'Timings Soon',
+      tag: '20 फ़रवरी • शुभ विवाह',
+      image: './images/event-shubh-vivah.jpg',
+      desc: 'The royal groom’s procession, sacred Vedic rituals, and Pheras as Abhimanyu & Ashwini unite.'
     }
   ];
 
@@ -229,6 +237,7 @@
 
   const ORIGINAL_OPEN_HTML = openInviteLabel ? openInviteLabel.innerHTML : 'Open Invitation';
   let particles = [];
+  let petals = [];
   let dustRafId = null;
   let openingTimer = null;
   let isOpening = false;
@@ -256,6 +265,25 @@
         twinkleSpeed: 0.008 + Math.random() * 0.015
       };
     });
+
+    // ~10 slow drifting translucent rose petals
+    const petalCount = w < 640 ? 8 : 11;
+    petals = Array.from({ length: petalCount }, function () {
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        size: 6 + Math.random() * 5.5,
+        vy: 0.22 + Math.random() * 0.28,
+        vx: (Math.random() - 0.5) * 0.24,
+        swayAmp: 0.22 + Math.random() * 0.35,
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: 0.008 + Math.random() * 0.01,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.012,
+        alpha: 0.16 + Math.random() * 0.18,
+        tone: Math.random() > 0.5 ? '184, 59, 84' : '212, 106, 126'
+      };
+    });
   }
 
   function renderGoldDust() {
@@ -272,8 +300,9 @@
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, w, h);
 
-    const speedBoost = isOpening ? 3.2 : 1;
+    const speedBoost = isOpening ? 2.6 : 1;
 
+    // Antique gold dust motes
     particles.forEach(function (p) {
       p.y -= p.vy * speedBoost;
       p.x += p.vx * speedBoost;
@@ -295,6 +324,38 @@
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r * 3.6, 0, Math.PI * 2);
       ctx.fill();
+    });
+
+    // Slow drifting translucent rose petals
+    petals.forEach(function (pt) {
+      pt.swayPhase += pt.swaySpeed;
+      pt.y += pt.vy * speedBoost;
+      pt.x += (pt.vx + Math.sin(pt.swayPhase) * pt.swayAmp) * speedBoost;
+      pt.rot += pt.rotSpeed * speedBoost;
+
+      if (pt.y > h + 20) {
+        pt.y = -18;
+        pt.x = Math.random() * w;
+      }
+      if (pt.x < -24) pt.x = w + 20;
+      if (pt.x > w + 24) pt.x = -20;
+
+      ctx.save();
+      ctx.translate(pt.x, pt.y);
+      ctx.rotate(pt.rot);
+      ctx.beginPath();
+      ctx.moveTo(0, -pt.size);
+      ctx.bezierCurveTo(pt.size * 0.85, -pt.size * 0.6, pt.size * 0.9, pt.size * 0.55, 0, pt.size);
+      ctx.bezierCurveTo(-pt.size * 0.75, pt.size * 0.45, -pt.size * 0.7, -pt.size * 0.55, 0, -pt.size);
+      ctx.closePath();
+
+      const pGrad = ctx.createRadialGradient(0, -pt.size * 0.2, 0, 0, 0, pt.size * 1.2);
+      pGrad.addColorStop(0, 'rgba(246, 214, 210, ' + (pt.alpha * 1.1) + ')');
+      pGrad.addColorStop(0.55, 'rgba(' + pt.tone + ', ' + pt.alpha + ')');
+      pGrad.addColorStop(1, 'rgba(110, 20, 42, ' + (pt.alpha * 0.45) + ')');
+      ctx.fillStyle = pGrad;
+      ctx.fill();
+      ctx.restore();
     });
 
     ctx.restore();
@@ -332,7 +393,7 @@
     if (openInviteLabel) openInviteLabel.textContent = 'Opening…';
     if (skipCoverBtn) skipCoverBtn.classList.remove('hidden');
 
-    openingTimer = setTimeout(closeCoverNow, prefersReducedMotion ? 100 : 750);
+    openingTimer = setTimeout(closeCoverNow, prefersReducedMotion ? 100 : 1200);
   }
 
   if (openInviteBtn) openInviteBtn.addEventListener('click', startOpenSequence);
@@ -529,7 +590,7 @@
   window.addEventListener('load', initScratchCard);
 
   // ==========================================================================
-  // 5. LIVE COUNTDOWN TIMER (21 February 2027 IST)
+  // 5. LIVE COUNTDOWN TIMER (19 February 2027 • 8:15 AM IST)
   // ==========================================================================
   const cdDays = document.getElementById('cdDays');
   const cdHours = document.getElementById('cdHours');
@@ -576,10 +637,13 @@
   const eventsGrid = document.getElementById('eventsGrid');
   let activeFilter = 'all';
 
+  const day1Count = EVENTS.filter(function (ev) { return ev.dayGroup === 'day1'; }).length;
+  const day2Count = EVENTS.filter(function (ev) { return ev.dayGroup === 'day2'; }).length;
+
   const FILTERS = [
     { key: 'all', label: 'All (' + EVENTS.length + ')' },
-    { key: 'pre', label: 'पूर्व विवाह • Pre-Wedding' },
-    { key: 'wedding', label: 'विवाह दिवस • 21 Feb' }
+    { key: 'day1', label: '19 फ़रवरी • मंगल उत्सव (' + day1Count + ')' },
+    { key: 'day2', label: '20 फ़रवरी • शुभ विवाह (' + day2Count + ')' }
   ];
 
   function renderFilterButtons() {
@@ -613,10 +677,11 @@
         : '';
       return (
         '<article class="gotapatti-subcard rounded-2xl overflow-hidden flex flex-col ' + spanClass + '">' +
-          '<div class="blank-event-media">' +
-            ev.svgIcon +
-            '<span class="absolute top-3 left-3 rounded-full bg-[#4A0E1C]/90 border border-[#E6CB91]/45 px-3 py-1 font-hindi text-[11px] font-semibold text-[#F6E8C6]">' + ev.tag + '</span>' +
-            '<span class="absolute bottom-3 right-3 rounded-full bg-[#FFFDF9]/95 border border-[#B08A42]/55 px-3 py-1 text-[11px] font-semibold text-[#4A0E1C]">' + ev.timeLabel + '</span>' +
+          '<div class="event-media-frame">' +
+            '<img src="' + ev.image + '" alt="' + ev.hindiTitle + ' — ' + ev.subtitle + '" class="event-media-img" loading="lazy" />' +
+            '<div class="event-media-scrim" aria-hidden="true"></div>' +
+            '<span class="absolute top-3.5 left-3.5 z-10 rounded-full bg-[#4A0E1C]/92 border border-[#E6CB91]/55 px-3 py-1 font-hindi text-[11px] font-semibold text-[#F6E8C6] shadow-md backdrop-blur-xs">' + ev.tag + '</span>' +
+            '<span class="event-time-pill absolute bottom-3.5 right-3.5 z-10 rounded-full px-3.5 py-1 text-xs font-bold tracking-wide">' + ev.timeLabel + '</span>' +
           '</div>' +
           '<div class="p-6 flex-1 flex flex-col">' +
             '<h3 class="font-hindi-display text-2xl font-bold text-[#3A0A16] leading-snug">' + ev.hindiTitle + '</h3>' +
@@ -800,9 +865,12 @@
         phone: phone,
         totalGuests: guestCount,
         functions: selectedLabels.join(', '),
+        ghritpaan: selectedIds.indexOf('ghritpaan') !== -1 ? guestCount : 0,
+        kalash: selectedIds.indexOf('kalash') !== -1 ? guestCount : 0,
+        mayra: selectedIds.indexOf('mayra') !== -1 ? guestCount : 0,
         haldi: selectedIds.indexOf('haldi') !== -1 ? guestCount : 0,
         sangeet: selectedIds.indexOf('sangeet') !== -1 ? guestCount : 0,
-        baraat: selectedIds.indexOf('baraat') !== -1 ? guestCount : 0,
+        preetibhoj: selectedIds.indexOf('preetibhoj') !== -1 ? guestCount : 0,
         vivah: selectedIds.indexOf('vivah') !== -1 ? guestCount : 0,
         note: note
       };

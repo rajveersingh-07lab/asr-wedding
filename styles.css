@@ -1,5 +1,5 @@
 /* ============================================================================
-   Abhimanyu Singh Rathore — Royal Rajputana Wedding Theme Demo
+   Abhimanyu Singh Chandawat & Ashwini Shekhawat — Royal Rajputana Wedding
    Palette: Deep Velvet Maroon × Antique Burnished Gold × Warm Silk Ivory
    High-contrast, restrained heirloom aesthetic with refined gold sheen motion.
    ============================================================================ */
@@ -180,6 +180,7 @@ body {
   border: 1px solid rgba(176, 138, 66, 0.34);
   border-radius: 16px;
   pointer-events: none;
+  z-index: 3;
 }
 
 .gotapatti-subcard {
@@ -203,7 +204,7 @@ body {
   height: 34px;
   color: var(--gold-brass);
   pointer-events: none;
-  z-index: 2;
+  z-index: 4;
 }
 .corner-tl { top: 20px; left: 16px; }
 .corner-tr { top: 20px; right: 16px; transform: scaleX(-1); }
@@ -277,7 +278,7 @@ body {
 }
 
 /* ============================================================================
-   COVER OVERLAY & ROYAL WAX SEAL (Fixed circular pulse — NO rectangle glow!)
+   COVER OVERLAY, PARTING VELVET CURTAINS & ROYAL WAX SEAL
    ============================================================================ */
 .cover-overlay {
   position: fixed;
@@ -288,17 +289,68 @@ body {
   justify-content: center;
   padding: 16px;
   overflow-y: auto;
-  background:
-    radial-gradient(ellipse at 50% 35%, rgba(112, 24, 44, 0.55) 0%, transparent 65%),
-    linear-gradient(160deg, #2D0711 0%, #440C1A 52%, #290610 100%);
-  transition: opacity 0.65s var(--ease-royal), transform 0.65s var(--ease-royal), visibility 0.65s var(--ease-royal);
+  background: transparent;
+  transition: opacity 0.45s var(--ease-royal), visibility 0.45s var(--ease-royal);
 }
 
 .cover-overlay.is-hidden {
   opacity: 0;
-  transform: scale(1.04);
   visibility: hidden;
   pointer-events: none;
+}
+
+/* Parting Royal Velvet Curtain Panels */
+.curtain-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(120, 29, 49, 0.58) 0%, transparent 70%),
+    linear-gradient(165deg, #2B0610 0%, #480D1B 52%, #290610 100%);
+  box-shadow: 0 0 48px rgba(18, 2, 7, 0.72);
+  transition: transform 1.05s var(--ease-royal) 0.14s;
+  will-change: transform;
+}
+
+.curtain-left {
+  left: 0;
+  border-right: 2px solid rgba(230, 203, 145, 0.48);
+}
+
+.curtain-left::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 5px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(230, 203, 145, 0.45), transparent);
+}
+
+.curtain-right {
+  right: 0;
+  border-left: 2px solid rgba(230, 203, 145, 0.48);
+}
+
+.curtain-right::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 5px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(230, 203, 145, 0.45), transparent);
+}
+
+.cover-overlay.is-opening .curtain-left {
+  transform: translateX(-104%);
+}
+
+.cover-overlay.is-opening .curtain-right {
+  transform: translateX(104%);
 }
 
 #goldDustCanvas {
@@ -308,6 +360,11 @@ body {
   height: 100%;
   pointer-events: none;
   z-index: 1;
+  transition: opacity 0.6s ease;
+}
+
+.cover-overlay.is-opening #goldDustCanvas {
+  opacity: 0.45;
 }
 
 .cover-card {
@@ -324,6 +381,7 @@ body {
   overflow: hidden;
   text-align: center;
   backdrop-filter: blur(8px);
+  transition: opacity 0.5s var(--ease-royal), transform 0.6s var(--ease-royal);
 }
 
 .cover-card::before {
@@ -376,15 +434,16 @@ body {
   }
 }
 
-/* Cover opening burst transition */
+/* Cover opening royal veil parting transition */
 .cover-overlay.is-opening .cover-card {
-  transform: scale(1.03);
-  transition: transform 0.8s var(--ease-royal);
+  opacity: 0;
+  transform: scale(0.96);
+  pointer-events: none;
 }
 
 .cover-overlay.is-opening .royal-seal-circle {
   animation: none;
-  transform: scale(1.12);
+  transform: scale(1.1);
   box-shadow: 0 0 42px rgba(246, 232, 198, 0.58), 0 0 0 2px rgba(246, 232, 198, 0.8);
 }
 
@@ -438,7 +497,131 @@ body {
 }
 
 /* ============================================================================
-   BLANK ORNAMENTAL PHOTO & CREST SLOTS (Zero placeholder stock images)
+   HERO PALACE BANNER, GANESHA MEDALLION & EVENT ARTWORK FRAMES
+   ============================================================================ */
+.hero-palace-banner {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #3A0A16 0%, #5E1224 55%, #2D0711 100%);
+}
+
+@media (min-width: 640px) {
+  .hero-palace-banner {
+    height: 270px;
+  }
+}
+
+.hero-palace-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+}
+
+.hero-palace-fade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(58, 10, 22, 0.22) 0%,
+      rgba(58, 10, 22, 0.04) 40%,
+      rgba(255, 253, 249, 0.72) 82%,
+      #FFFDF9 100%
+    );
+  pointer-events: none;
+}
+
+.ganesh-medallion {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  border-radius: 9999px;
+  padding: 4px;
+  background: linear-gradient(145deg, #E6CB91 0%, #B08A42 50%, #F6E8C6 100%);
+  box-shadow:
+    0 14px 32px rgba(58, 10, 22, 0.22),
+    0 0 0 5px #FFFDF9,
+    0 0 0 6.5px rgba(176, 138, 66, 0.55);
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .ganesh-medallion {
+    width: 124px;
+    height: 124px;
+  }
+}
+
+.ganesh-medallion-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  object-fit: cover;
+  display: block;
+  background-color: #FAF5EC;
+}
+
+/* Gold-Rimmed 4:3 Event Card Artwork Frame */
+.event-media-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(176, 138, 66, 0.14) 0%, transparent 68%),
+    linear-gradient(145deg, #3F0B18 0%, #5E1224 100%);
+  border-bottom: 1.5px solid rgba(176, 138, 66, 0.55);
+}
+
+.event-media-frame::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(230, 203, 145, 0.38);
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.event-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s var(--ease-royal);
+}
+
+.gotapatti-subcard:hover .event-media-img {
+  transform: scale(1.04);
+}
+
+.event-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(42, 6, 16, 0.25) 0%,
+    transparent 38%,
+    transparent 62%,
+    rgba(42, 6, 16, 0.42) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.event-time-pill {
+  background: linear-gradient(135deg, #C7A156 0%, #EBD298 52%, #BE9446 100%);
+  color: #310812;
+  border: 1px solid rgba(255, 244, 214, 0.72);
+  box-shadow: 0 6px 16px rgba(32, 4, 11, 0.28);
+}
+
+/* ============================================================================
+   BLANK ORNAMENTAL PORTRAIT FRAMES (Ready for Family Photos)
    ============================================================================ */
 .blank-portrait-frame {
   position: relative;
@@ -466,20 +649,6 @@ body {
   justify-content: center;
   padding: 20px;
   background: rgba(255, 253, 249, 0.42);
-}
-
-.blank-event-media {
-  position: relative;
-  height: 164px;
-  width: 100%;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(176, 138, 66, 0.12) 0%, transparent 68%),
-    linear-gradient(145deg, #F7EFE0 0%, #EFE3CC 100%);
-  border-bottom: 1px solid rgba(176, 138, 66, 0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
 }
 
 /* ============================================================================
@@ -888,6 +1057,15 @@ section[id] {
   .rsvp-spinner,
   .rsvp-sent-note {
     animation: none !important;
+  }
+  .curtain-panel,
+  .cover-card,
+  .event-media-img,
+  .gotapatti-subcard {
+    transition: none !important;
+  }
+  .gotapatti-subcard:hover .event-media-img {
+    transform: none !important;
   }
   .rsvp-check-path {
     stroke-dashoffset: 0;

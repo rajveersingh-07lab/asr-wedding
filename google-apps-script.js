@@ -1,10 +1,12 @@
 /**
  * ============================================================================
- * Abhimanyu Singh Rathore — Royal Wedding RSVP Google Apps Script (Complete)
+ * Abhimanyu Singh Chandawat & Ashwini Shekhawat — Royal Wedding RSVP Script
  * ============================================================================
+ * Dates: 19–20 February 2027 • Royal Mayura Palace, Foy Sagar Road, Ajmer
+ *
  * Features:
  *   1. Automatically creates TWO formatted tabs in your Google Sheet:
- *      - "RSVPs"   : Every guest response (timestamp, name, phone, counts, note)
+ *      - "RSVPs"   : Every guest response (timestamp, name, phone, 7-event counts, note)
  *      - "Summary" : Live dashboard with auto-calculated totals per function
  *   2. Thread-safe (uses LockService so simultaneous RSVPs never collide)
  *   3. Safe phone formatting (keeps "+91..." as text, never breaks as a formula)
@@ -22,7 +24,6 @@
  *        - Who has access: Anyone
  *   6. Copy the Web app URL (looks like: https://script.google.com/macros/s/.../exec)
  *   7. Paste that URL into CONFIG.GOOGLE_SHEET_WEBHOOK_URL in app.js
- *      (or send it in chat and we'll wire it up & push to GitHub for you!)
  * ============================================================================
  */
 
@@ -61,10 +62,13 @@ function setupSheets() {
     'Phone Number',
     'Total Guests',
     'Functions Selected',
-    'Haldi (Guests)',
-    'Mehendi & Sangeet (Guests)',
-    'Nikasi & Baraat (Guests)',
-    'Wedding Ceremony (Guests)',
+    'Ghritpaan (19 Feb 8:15 AM)',
+    'Kalash Pujan (19 Feb 9:15 AM)',
+    'Mayra / Bhaat (19 Feb 11:00 AM)',
+    'Haldi Samaroh (19 Feb 3:15 PM)',
+    'Mahila Sangeet (19 Feb 4:30 PM)',
+    'Preetibhoj (19 Feb 7:30 PM)',
+    'Shubh Vivah (20 Feb)',
     'Blessings / Note'
   ];
 
@@ -84,7 +88,7 @@ function setupSheets() {
   rsvpSheet.setFrozenRows(1);
 
   // Set Comfortable Column Widths
-  var widths = [165, 190, 145, 110, 290, 120, 175, 165, 175, 250];
+  var widths = [165, 190, 145, 110, 310, 185, 195, 205, 195, 205, 185, 165, 250];
   for (var i = 0; i < widths.length; i++) {
     rsvpSheet.setColumnWidth(i + 1, widths[i]);
   }
@@ -103,7 +107,7 @@ function setupSheets() {
 
   summarySheet.getRange('A1:C1').merge();
   summarySheet.getRange('A1')
-    .setValue('Abhimanyu Singh Rathore — Wedding RSVP Headcount')
+    .setValue('Abhimanyu Singh Chandawat & Ashwini Shekhawat — Wedding RSVP Headcount')
     .setBackground(MAROON_HEX)
     .setFontColor(GOLD_HEX)
     .setFontSize(13)
@@ -114,7 +118,7 @@ function setupSheets() {
 
   summarySheet.getRange('A2:C2').merge();
   summarySheet.getRange('A2')
-    .setValue('21 February 2027 • Royal Mayura Palace, Foy Sagar Road, Ajmer')
+    .setValue('19–20 February 2027 • Royal Mayura Palace, Foy Sagar Road, Ajmer')
     .setBackground(WINE_HEX)
     .setFontColor(IVORY_HEX)
     .setFontSize(10)
@@ -127,10 +131,13 @@ function setupSheets() {
     ['Metric / Function', 'Live Count', 'Notes'],
     ['Total RSVP Families Responded', '=COUNTA(RSVPs!B2:B1000)', 'Number of form submissions'],
     ['Total Expected Guests (Overall)', '=SUM(RSVPs!D2:D1000)', 'Sum of Total Guests column'],
-    ['Haldi Ceremony (हल्दी समारोह)', '=SUM(RSVPs!F2:F1000)', 'Confirmed guests for Haldi'],
-    ['Mehendi & Sangeet (मेहंदी एवं संगीत)', '=SUM(RSVPs!G2:G1000)', 'Confirmed guests for Sangeet'],
-    ['Nikasi & Baraat (निकासी एवं बारात)', '=SUM(RSVPs!H2:H1000)', 'Confirmed guests for Baraat'],
-    ['Wedding Ceremony (पाणिग्रहण संस्कार एवं फेरे)', '=SUM(RSVPs!I2:I1000)', 'Confirmed guests for Wedding']
+    ['Ghritpaan — घृतपान (19 Feb • 8:15 AM)', '=SUM(RSVPs!F2:F1000)', 'Confirmed guests for Ghritpaan'],
+    ['Kalash Pujan — कलश पूजन (19 Feb • 9:15 AM)', '=SUM(RSVPs!G2:G1000)', 'Confirmed guests for Kalash Pujan'],
+    ['Mayra / Bhaat — मायरा (भात) (19 Feb • 11:00 AM)', '=SUM(RSVPs!H2:H1000)', 'Confirmed guests for Mayra / Bhaat'],
+    ['Haldi Samaroh — हल्दी समारोह (19 Feb • 3:15 PM)', '=SUM(RSVPs!I2:I1000)', 'Confirmed guests for Haldi Samaroh'],
+    ['Mahila Sangeet — महिला संगीत (19 Feb • 4:30 PM)', '=SUM(RSVPs!J2:J1000)', 'Confirmed guests for Mahila Sangeet'],
+    ['Preetibhoj — प्रीतिभोज (19 Feb • 7:30 PM)', '=SUM(RSVPs!K2:K1000)', 'Confirmed guests for Preetibhoj'],
+    ['Shubh Vivah — शुभ विवाह एवं बारात (20 Feb)', '=SUM(RSVPs!L2:L1000)', 'Confirmed guests for Shubh Vivah']
   ];
 
   summarySheet.getRange(4, 1, tableRows.length, 3).setValues(tableRows);
@@ -143,7 +150,7 @@ function setupSheets() {
     .setVerticalAlignment('middle');
   summarySheet.setRowHeight(4, 30);
 
-  summarySheet.getRange('A5:C10')
+  summarySheet.getRange('A5:C13')
     .setBackground(IVORY_HEX)
     .setFontColor('#2B1418')
     .setVerticalAlignment('middle');
@@ -153,19 +160,19 @@ function setupSheets() {
     .setBackground(PARCHMENT_HEX)
     .setFontWeight('bold');
 
-  summarySheet.getRange('B5:B10')
+  summarySheet.getRange('B5:B13')
     .setHorizontalAlignment('center')
     .setFontSize(12)
     .setFontWeight('bold')
     .setNumberFormat('#,##0');
 
-  summarySheet.getRange('A4:C10').setBorder(true, true, true, true, true, true, '#B08A42', SpreadsheetApp.BorderStyle.SOLID);
+  summarySheet.getRange('A4:C13').setBorder(true, true, true, true, true, true, '#B08A42', SpreadsheetApp.BorderStyle.SOLID);
 
-  summarySheet.setColumnWidth(1, 310);
+  summarySheet.setColumnWidth(1, 360);
   summarySheet.setColumnWidth(2, 120);
-  summarySheet.setColumnWidth(3, 250);
+  summarySheet.setColumnWidth(3, 260);
 
-  for (var r = 5; r <= 10; r++) {
+  for (var r = 5; r <= 13; r++) {
     summarySheet.setRowHeight(r, 28);
   }
 
@@ -179,8 +186,8 @@ function doGet() {
   return ContentService
     .createTextOutput(JSON.stringify({
       ok: true,
-      status: 'ASR Wedding RSVP Sheet is LIVE',
-      event: 'Abhimanyu Singh Rathore — 21 February 2027'
+      status: 'Chandawat & Shekhawat Wedding RSVP Sheet is LIVE',
+      event: 'Abhimanyu Singh Chandawat & Ashwini Shekhawat — 19–20 February 2027'
     }))
     .setMimeType(ContentService.MimeType.JSON);
 }
@@ -211,9 +218,12 @@ function doPost(e) {
       safePhone,
       Number(data.totalGuests) || 0,
       String(data.functions || '').trim(),
+      Number(data.ghritpaan) || 0,
+      Number(data.kalash) || 0,
+      Number(data.mayra) || 0,
       Number(data.haldi) || 0,
       Number(data.sangeet) || 0,
-      Number(data.baraat) || 0,
+      Number(data.preetibhoj) || 0,
       Number(data.vivah) || 0,
       String(data.note || '').trim()
     ];
@@ -226,7 +236,7 @@ function doPost(e) {
     rowRange.setBackground(lastRow % 2 === 0 ? '#FFFDF9' : '#FAF5EC');
     rowRange.setVerticalAlignment('middle');
     sheet.getRange(lastRow, 4).setHorizontalAlignment('center');
-    sheet.getRange(lastRow, 6, 1, 4).setHorizontalAlignment('center');
+    sheet.getRange(lastRow, 6, 1, 7).setHorizontalAlignment('center');
 
     return ContentService
       .createTextOutput(JSON.stringify({ ok: true, row: lastRow }))
@@ -251,12 +261,15 @@ function testSampleRsvp() {
       contents: JSON.stringify({
         guestName: 'Sample Test Guest',
         phone: '+91 98000 00000',
-        totalGuests: 3,
-        functions: 'हल्दी समारोह (Haldi Ceremony), पाणिग्रहण संस्कार एवं फेरे (Wedding Ceremony)',
-        haldi: 3,
+        totalGuests: 4,
+        functions: 'घृतपान (Ghritpaan), हल्दी समारोह (Haldi Samaroh), प्रीतिभोज (Preetibhoj), शुभ विवाह एवं बारात (Shubh Vivah & Baraat)',
+        ghritpaan: 4,
+        kalash: 0,
+        mayra: 0,
+        haldi: 4,
         sangeet: 0,
-        baraat: 0,
-        vivah: 3,
+        preetibhoj: 4,
+        vivah: 4,
         note: 'Test entry — safe to delete!'
       })
     }
