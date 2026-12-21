@@ -2,7 +2,7 @@
 
 **Dates:** 19–20 February 2027 (`19–20 फ़रवरी 2027 • शुक्रवार एवं शनिवार`)  
 **Venue:** Royal Mayura Palace, Foy Sagar Road (`फॉय सागर रोड`), Ajmer, Rajasthan (`26.460438° N, 74.603688° E`)  
-**Host (Groom's Side / वर पक्ष):** Kunwar Jagdish Singh Chandawat & Smt. Suman Kanwar (`कुँवर जगदीश सिंह चंदावत एवं श्रीमती सुमन कँवर`)
+**Host (Groom's Side / वर पक्ष):** Kunwar Jagdish Singh Chandawat & Smt. Suman Kanwar (`कुँवर जगदीश सिंह चांदावत एवं श्रीमती सुमन कँवर`)
 
 ## What's Inside
 - `index.html` — Bilingual Hindi/English royal wedding invitation layout with inline Rajputana SVG motifs (*jharokha* arch, *gotapatti* corners, lotus watermark), custom hero & ceremony artwork, and embedded Google Map.
